@@ -1,7 +1,7 @@
 # Game-informed geometric design research
 **Recorded:** 2026-12-03 · **Status:** exploratory research; not a released kit or change to the approved website contract.
 
-Companion: [source intake and attribution register](sources.md). Existing authority: [website foundation](../../site-language.md), [Treatment C schematic grammar](../../schematic-grammar.md), [October handoff](../../session-handoffs/2026-10-27/README.md). The new direction extends rather than replaces these documents. No production CSS, logo, package version, site deployment, or release approval follows from this note.
+Companions: [source intake and attribution register](sources.md), [checkpoint 02 — typography and identity](checkpoint-02.md). Existing authority: [website foundation](../../site-language.md), [Treatment C schematic grammar](../../schematic-grammar.md), [October handoff](../../session-handoffs/2026-10-27/README.md). The new direction extends rather than replaces these documents. No production CSS, logo, package version, site deployment, or release approval follows from this note.
 
 ## Owner direction
 

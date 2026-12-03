@@ -34,6 +34,11 @@ The public library owns visual rules and reusable graphics. Consumer projects ow
 
 - [27 October 2026 — session-end routing index](docs/session-handoffs/2026-10-27/README.md) covering the **Site Design**, **Layout and Voice**, **Logo**, and **Schematic System** workstreams and their shared design-system infrastructure. These are status/research notes, not newly approved standards.
 
+## Research (not released standards)
+
+- [Game-informed geometric design research](docs/research/game-informed-geometry/README.md) — December 2026 direction for structural and restrained editorial geometry, independent game-inspired kit studies, and release gates.
+- [Source intake and attribution register](docs/research/game-informed-geometry/sources.md) — English notes on Japanese developer sources, implementation references, evidence/access limits, and public attribution requirements.
+
 ## Contribution and licensing
 
 MIT licensed. Logos, names and trademarks remain the property of their owners; the permission to reuse the code or generic illustrations does **not** imply endorsement or trademark permission. No third-party font binaries, proprietary client designs or private editorial material are included. See `CONTRIBUTING.md` and `LICENSE`.

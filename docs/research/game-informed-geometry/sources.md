@@ -1,7 +1,7 @@
 # Source intake and attribution register
 **Research checkpoint:** 2026-12-03. Companion: [research direction](README.md).
 
-Source IDs are durable references, not licence grants. English notes on Japanese publications are original English-language paraphrases, not authorized translations or verbatim reproductions. Access describes the research session, not availability from every country. Link to original publications and figures rather than copying artwork. For any implementation or asset derived from a source, add a specific provenance record identifying the specimen/file, source ID and section, adaptation, author, licence/permission and review. Do not present unreviewed leads as read material.
+Source IDs are durable research references. **Intake policy (owner clarification, 2026-12-03):** technical relevance, not licensing, determines research selection. Study implementations to understand their principles and extract independent specifications for original implementations without copying code. Licence metadata below is retained for provenance, not used to rank or exclude sources; rights qualification belongs to proposed actual reuse and release, not discovery. English notes on Japanese publications are original English-language paraphrases, not authorized translations or verbatim reproductions. Access describes the research session, not availability from every country. Link to original publications and figures rather than copying artwork. For any implementation or asset derived from a source, add a specific provenance record identifying the specimen/file, source ID and section, adaptation, author, licence/permission and review. Do not present unreviewed leads as read material.
 
 ## Japanese developer and practitioner sources
 

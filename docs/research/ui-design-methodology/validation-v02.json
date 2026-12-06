@@ -1,0 +1,10 @@
+{
+  "configurations": 18432,
+  "failures": 0,
+  "minThresholdMultiple": 1.0607082644960026,
+  "repeatability": true,
+  "mutationIsolation": true,
+  "negativeTest": true,
+  "scope": "6 grammars × 64 seeds × 2 modes × 3 densities × 8 sampled hue shifts; actual preview rendering and Firefox not tested",
+  "tested": "2026-12-06"
+}

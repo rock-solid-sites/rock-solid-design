@@ -77,15 +77,15 @@ choose('state','focus');return {viewport:[innerWidth,innerHeight],cases:count,fa
             # Read actual chrome DOM and computed values; no profile changes outside this temporary session.
             for mode,pref in [("light",1),("dark",0)]:
                 result["native"][mode]=js("""
-const {Services}=ChromeUtils.importESModule('resource://gre/modules/Services.sys.mjs');
-Services.prefs.setIntPref('layout.css.prefers-color-scheme.content-override',"""+str(pref)+""");
-Services.prefs.setIntPref('ui.systemUsesDarkTheme',"""+("0" if mode=="light" else "1")+""");
-return {window:document.documentURI,nova:Services.prefs.getBoolPref('browser.nova.enabled',false)};
+const services=globalThis.Services || window.Services || Components.classes['@mozilla.org/preferences-service;1'].getService(Components.interfaces.nsIPrefBranch); const prefs=services.prefs || services;
+prefs.setIntPref('layout.css.prefers-color-scheme.content-override',"""+str(pref)+""");
+prefs.setIntPref('ui.systemUsesDarkTheme',"""+("0" if mode=="light" else "1")+""");
+return {window:document.documentURI,nova:prefs.getBoolPref('browser.nova.enabled',false)};
 """)
                 time.sleep(.4)
                 result["native"][mode]["computed"]=js("""
 const ids=['navigator-toolbox','nav-bar','urlbar-background','TabsToolbar','sidebar-main'];
-const root=getComputedStyle(document.documentElement);const vars=["--lwt-accent-color","--lwt-text-color","--toolbar-bgcolor","--toolbar-color","--toolbar-field-background-color","--toolbar-field-color","--tab-selected-bgcolor","--tab-selected-textcolor"];return {elements:Object.fromEntries(ids.map(id=>{const e=document.getElementById(id);return [id,e?{background:getComputedStyle(e).backgroundColor,color:getComputedStyle(e).color,display:getComputedStyle(e).display}:null]})),variables:Object.fromEntries(vars.map(k=>[k,root.getPropertyValue(k).trim()])),prefersDark:window.matchMedia("(prefers-color-scheme: dark)").matches,themeId:Services.prefs.getStringPref("extensions.activeThemeID","")};
+const root=getComputedStyle(document.documentElement);const vars=["--lwt-accent-color","--lwt-text-color","--toolbar-bgcolor","--toolbar-color","--toolbar-field-background-color","--toolbar-field-color","--tab-selected-bgcolor","--tab-selected-textcolor"];return {elements:Object.fromEntries(ids.map(id=>{const e=document.getElementById(id);return [id,e?{background:getComputedStyle(e).backgroundColor,color:getComputedStyle(e).color,display:getComputedStyle(e).display}:null]})),variables:Object.fromEntries(vars.map(k=>[k,root.getPropertyValue(k).trim()])),prefersDark:window.matchMedia("(prefers-color-scheme: dark)").matches,themeId:(globalThis.Services || window.Services)?.prefs?.getStringPref("extensions.activeThemeID","") || null};
 """)
             # A computed value is evidence, not an assertion that every native property maps exactly.
             result["native"]["expectedColors"]={"light":manifest["theme"]["colors"],"dark":manifest["dark_theme"]["colors"]}

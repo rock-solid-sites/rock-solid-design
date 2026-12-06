@@ -1,0 +1,517 @@
+{
+  "schemaVersion": 1,
+  "status": "exploratory; none approved",
+  "date": "2026-12-06",
+  "checkpoint": "99ec1cc8b911fd577f80db7acc68eaf8fbbd83b9",
+  "purpose": "Extend native geometry primitives into full visual worlds; not RSS styling; no implementation or selection implied.",
+  "sharedFixture": "Three tabs (Research, Reference, Notes), toolbar/address, popup/downloads and sidebar orientation; webpage remains unchanged.",
+  "worlds": [
+    {
+      "id": "index",
+      "name": "Index",
+      "source": "Library finding aids, printed indexes and bookbinding",
+      "base": "join + editorial",
+      "light": {
+        "frame": "#e3d6bb",
+        "bar": "#f4ead5",
+        "active": "#fff8e9",
+        "field": "#fffdf5",
+        "panel": "#f4ead5",
+        "ink": "#30231e",
+        "accent": "#8c304a",
+        "selectedInk": "#30231e"
+      },
+      "dark": {
+        "frame": "#302523",
+        "bar": "#44332d",
+        "active": "#594339",
+        "field": "#211b19",
+        "panel": "#44332d",
+        "ink": "#f8e6c9",
+        "accent": "#ffb5c5",
+        "selectedInk": "#f8e6c9"
+      },
+      "rules": "Paper layers with squared lower tab edges; serif labels and humanist sans utilities; fine rules and deliberate margins; burgundy or rose used as current-location marker; menu resembles a ruled index. Selection joins tab to toolbar with a seam; use noncolor selection cues.",
+      "risk": "Serif labels at small scale and attached surfaces require visual verification. Native join radius and Editorial font verified separately, combination not tested."
+    },
+    {
+      "id": "switchboard",
+      "name": "Switchboard",
+      "source": "Broadcast desks and modular audio equipment",
+      "base": "enamel + rail",
+      "light": {
+        "frame": "#c7cfd0",
+        "bar": "#e1e6e6",
+        "active": "#eef1ed",
+        "field": "#f9fbfa",
+        "panel": "#e1e6e6",
+        "ink": "#202d34",
+        "accent": "#8a4400",
+        "selectedInk": "#202d34"
+      },
+      "dark": {
+        "frame": "#11181c",
+        "bar": "#26343a",
+        "active": "#3d5059",
+        "field": "#121b20",
+        "panel": "#26343a",
+        "ink": "#eaf3f4",
+        "accent": "#ffc46a",
+        "selectedInk": "#eaf3f4"
+      },
+      "rules": "Shallow fitted relief, recessed input, tight modular alignment, heavier utility pictograms; reserve amber for deliberate selection/operation, not every button. Indicators align with control axes; active control remains recognizable by relief and explicit state. Compact appearance must not shrink hit targets.",
+      "risk": "Native inset relief verified, actual recessed field and grouped button housing not tested. Avoid confusion between selection, loading, security and warning."
+    },
+    {
+      "id": "glaze",
+      "name": "Glaze",
+      "source": "Glazed ceramics, enamelware and ocean-colored glass",
+      "base": "island",
+      "light": {
+        "frame": "#c7e5df",
+        "bar": "#e8f5ef",
+        "active": "#ffffff",
+        "field": "#f7fcfa",
+        "panel": "#ffffff",
+        "ink": "#173e45",
+        "accent": "#125f80",
+        "selectedInk": "#173e45"
+      },
+      "dark": {
+        "frame": "#123239",
+        "bar": "#20464b",
+        "active": "#345b61",
+        "field": "#0d292d",
+        "panel": "#20464b",
+        "ink": "#e9fff7",
+        "accent": "#a1e8d5",
+        "selectedInk": "#e9fff7"
+      },
+      "rules": "Continuous soft contours, detached surfaces, broad margins; subtle highlight on raised surfaces; rounded icon terminals; blue/teal pigment anchored in pale or deep grounds. Selection by outline plus fill, restrained hover transition. No blur required.",
+      "risk": "Native island contour and outline verified; floating regions, new spacing, highlights, menus and actual address contour remain unverified."
+    },
+    {
+      "id": "register",
+      "name": "Register",
+      "source": "Two-color screen printing and modernist poster composition",
+      "base": "shingle",
+      "light": {
+        "frame": "#1f315a",
+        "bar": "#f6e9cf",
+        "active": "#a43b2b",
+        "field": "#fff8e9",
+        "panel": "#f6e9cf",
+        "ink": "#202c42",
+        "frameInk": "#ffffff",
+        "accent": "#fff0bd",
+        "selectedInk": "#ffffff"
+      },
+      "dark": {
+        "frame": "#111d36",
+        "bar": "#26314b",
+        "active": "#ae422d",
+        "field": "#10192c",
+        "panel": "#26314b",
+        "ink": "#f8eedb",
+        "frameInk": "#f8eedb",
+        "accent": "#fff0bd",
+        "selectedInk": "#ffffff"
+      },
+      "rules": "Large decisive color planes, angular tab silhouettes, bold sans typography, strong flat pictograms and sparse ornament. Active tab is a vermilion plate with cream keyline; frame color separate from toolbar color. Keep saturated color on limited surfaces rather than all chrome.",
+      "risk": "Shingle clip-path verified only on tab background; real overlap, angle changes, font and contrast against adjacent surfaces unverified. Cream selection mark must be checked across local and adjacent surfaces."
+    },
+    {
+      "id": "wayline",
+      "name": "Wayline",
+      "source": "Transit wayfinding, route diagrams and station signage",
+      "base": "rail",
+      "light": {
+        "frame": "#dce6ef",
+        "bar": "#f2f6fb",
+        "active": "#ffffff",
+        "field": "#ffffff",
+        "panel": "#f2f6fb",
+        "ink": "#18334d",
+        "accent": "#006f69",
+        "selectedInk": "#18334d"
+      },
+      "dark": {
+        "frame": "#101c32",
+        "bar": "#1b2b46",
+        "active": "#283d59",
+        "field": "#0d1627",
+        "panel": "#1b2b46",
+        "ink": "#edf6ff",
+        "accent": "#70e7c6",
+        "selectedInk": "#edf6ff"
+      },
+      "rules": "Continuous navigation rail, square contours, bold current-location node, high-legibility sans; semantic group colors distinct from active state; menu separators follow the navigation axis. Reorient the rail for vertical tabs instead of preserving horizontal ornament.",
+      "risk": "Native bottom rule verified. Continuous rail, group colors, markers, vertical orientation and transfer to menus not yet tested."
+    }
+  ],
+  "paletteChecks": {
+    "scope": "Only five specified text pairings and selection mark against active fill; not adjacent backgrounds, hover, focus, font rendering, or browser accessibility. Ratios rounded for reporting.",
+    "results": [
+      {
+        "world": "index",
+        "mode": "light",
+        "checks": [
+          {
+            "role": "frame",
+            "ratio": 10.54,
+            "pass": true
+          },
+          {
+            "role": "bar",
+            "ratio": 12.69,
+            "pass": true
+          },
+          {
+            "role": "active",
+            "ratio": 14.34,
+            "pass": true
+          },
+          {
+            "role": "field",
+            "ratio": 14.89,
+            "pass": true
+          },
+          {
+            "role": "panel",
+            "ratio": 12.69,
+            "pass": true
+          },
+          {
+            "role": "mark on active",
+            "ratio": 7.53,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "world": "index",
+        "mode": "dark",
+        "checks": [
+          {
+            "role": "frame",
+            "ratio": 12.13,
+            "pass": true
+          },
+          {
+            "role": "bar",
+            "ratio": 9.76,
+            "pass": true
+          },
+          {
+            "role": "active",
+            "ratio": 7.5,
+            "pass": true
+          },
+          {
+            "role": "field",
+            "ratio": 13.88,
+            "pass": true
+          },
+          {
+            "role": "panel",
+            "ratio": 9.76,
+            "pass": true
+          },
+          {
+            "role": "mark on active",
+            "ratio": 5.54,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "world": "switchboard",
+        "mode": "light",
+        "checks": [
+          {
+            "role": "frame",
+            "ratio": 8.92,
+            "pass": true
+          },
+          {
+            "role": "bar",
+            "ratio": 11.21,
+            "pass": true
+          },
+          {
+            "role": "active",
+            "ratio": 12.41,
+            "pass": true
+          },
+          {
+            "role": "field",
+            "ratio": 13.6,
+            "pass": true
+          },
+          {
+            "role": "panel",
+            "ratio": 11.21,
+            "pass": true
+          },
+          {
+            "role": "mark on active",
+            "ratio": 6.34,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "world": "switchboard",
+        "mode": "dark",
+        "checks": [
+          {
+            "role": "frame",
+            "ratio": 15.9,
+            "pass": true
+          },
+          {
+            "role": "bar",
+            "ratio": 11.39,
+            "pass": true
+          },
+          {
+            "role": "active",
+            "ratio": 7.48,
+            "pass": true
+          },
+          {
+            "role": "field",
+            "ratio": 15.48,
+            "pass": true
+          },
+          {
+            "role": "panel",
+            "ratio": 11.39,
+            "pass": true
+          },
+          {
+            "role": "mark on active",
+            "ratio": 5.36,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "world": "glaze",
+        "mode": "light",
+        "checks": [
+          {
+            "role": "frame",
+            "ratio": 8.67,
+            "pass": true
+          },
+          {
+            "role": "bar",
+            "ratio": 10.34,
+            "pass": true
+          },
+          {
+            "role": "active",
+            "ratio": 11.59,
+            "pass": true
+          },
+          {
+            "role": "field",
+            "ratio": 11.18,
+            "pass": true
+          },
+          {
+            "role": "panel",
+            "ratio": 11.59,
+            "pass": true
+          },
+          {
+            "role": "mark on active",
+            "ratio": 7.06,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "world": "glaze",
+        "mode": "dark",
+        "checks": [
+          {
+            "role": "frame",
+            "ratio": 13.05,
+            "pass": true
+          },
+          {
+            "role": "bar",
+            "ratio": 9.86,
+            "pass": true
+          },
+          {
+            "role": "active",
+            "ratio": 7.14,
+            "pass": true
+          },
+          {
+            "role": "field",
+            "ratio": 14.66,
+            "pass": true
+          },
+          {
+            "role": "panel",
+            "ratio": 9.86,
+            "pass": true
+          },
+          {
+            "role": "mark on active",
+            "ratio": 5.34,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "world": "register",
+        "mode": "light",
+        "checks": [
+          {
+            "role": "frame",
+            "ratio": 12.76,
+            "pass": true
+          },
+          {
+            "role": "bar",
+            "ratio": 11.65,
+            "pass": true
+          },
+          {
+            "role": "active",
+            "ratio": 6.48,
+            "pass": true
+          },
+          {
+            "role": "field",
+            "ratio": 13.23,
+            "pass": true
+          },
+          {
+            "role": "panel",
+            "ratio": 11.65,
+            "pass": true
+          },
+          {
+            "role": "mark on active",
+            "ratio": 5.7,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "world": "register",
+        "mode": "dark",
+        "checks": [
+          {
+            "role": "frame",
+            "ratio": 14.56,
+            "pass": true
+          },
+          {
+            "role": "bar",
+            "ratio": 11.24,
+            "pass": true
+          },
+          {
+            "role": "active",
+            "ratio": 5.81,
+            "pass": true
+          },
+          {
+            "role": "field",
+            "ratio": 15.24,
+            "pass": true
+          },
+          {
+            "role": "panel",
+            "ratio": 11.24,
+            "pass": true
+          },
+          {
+            "role": "mark on active",
+            "ratio": 5.1,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "world": "wayline",
+        "mode": "light",
+        "checks": [
+          {
+            "role": "frame",
+            "ratio": 10.25,
+            "pass": true
+          },
+          {
+            "role": "bar",
+            "ratio": 11.95,
+            "pass": true
+          },
+          {
+            "role": "active",
+            "ratio": 12.97,
+            "pass": true
+          },
+          {
+            "role": "field",
+            "ratio": 12.97,
+            "pass": true
+          },
+          {
+            "role": "panel",
+            "ratio": 11.95,
+            "pass": true
+          },
+          {
+            "role": "mark on active",
+            "ratio": 6.04,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "world": "wayline",
+        "mode": "dark",
+        "checks": [
+          {
+            "role": "frame",
+            "ratio": 15.58,
+            "pass": true
+          },
+          {
+            "role": "bar",
+            "ratio": 12.99,
+            "pass": true
+          },
+          {
+            "role": "active",
+            "ratio": 10.11,
+            "pass": true
+          },
+          {
+            "role": "field",
+            "ratio": 16.56,
+            "pass": true
+          },
+          {
+            "role": "panel",
+            "ratio": 12.99,
+            "pass": true
+          },
+          {
+            "role": "mark on active",
+            "ratio": 7.33,
+            "pass": true
+          }
+        ]
+      }
+    ]
+  }
+}

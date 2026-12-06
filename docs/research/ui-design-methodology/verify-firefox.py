@@ -33,7 +33,7 @@ process.stdout.write(JSON.stringify(E.manifest(E.build('editorial',17,'light','n
             s.bind(("127.0.0.1",0)); port=s.getsockname()[1]
         log=root/"driver.log"
         with log.open("w") as out:
-            proc=subprocess.Popen([driver,"--port",str(port),"--allow-system-access"],stdout=out,stderr=out)
+            proc=subprocess.Popen([driver,"--port",str(port),"--allow-system-access"],stdout=out,stderr=out,env={**os.environ,"MOZ_REMOTE_ALLOW_SYSTEM_ACCESS":"1"})
         sid=None
         result={"fixture":{},"native":{},"errors":[]}
         try:
@@ -85,7 +85,7 @@ return {window:document.documentURI,nova:Services.prefs.getBoolPref('browser.nov
                 time.sleep(.4)
                 result["native"][mode]["computed"]=js("""
 const ids=['navigator-toolbox','nav-bar','urlbar-background','TabsToolbar','sidebar-main'];
-return Object.fromEntries(ids.map(id=>{const e=document.getElementById(id);return [id,e?{background:getComputedStyle(e).backgroundColor,color:getComputedStyle(e).color,display:getComputedStyle(e).display}:null]}));
+const root=getComputedStyle(document.documentElement);const vars=["--lwt-accent-color","--lwt-text-color","--toolbar-bgcolor","--toolbar-color","--toolbar-field-background-color","--toolbar-field-color","--tab-selected-bgcolor","--tab-selected-textcolor"];return {elements:Object.fromEntries(ids.map(id=>{const e=document.getElementById(id);return [id,e?{background:getComputedStyle(e).backgroundColor,color:getComputedStyle(e).color,display:getComputedStyle(e).display}:null]})),variables:Object.fromEntries(vars.map(k=>[k,root.getPropertyValue(k).trim()])),prefersDark:window.matchMedia("(prefers-color-scheme: dark)").matches,themeId:Services.prefs.getStringPref("extensions.activeThemeID","")};
 """)
             # A computed value is evidence, not an assertion that every native property maps exactly.
             result["native"]["expectedColors"]={"light":manifest["theme"]["colors"],"dark":manifest["dark_theme"]["colors"]}

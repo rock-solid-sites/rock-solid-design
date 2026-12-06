@@ -47,10 +47,12 @@ process.stdout.write(JSON.stringify(E.manifest(E.build('editorial',17,'light','n
             def call(method,path,body=None):return request(port,method,base+path,body)
             def js(source):return call("POST","/execute/sync",{"script":source,"args":[]})
             def context(name):return call("POST","/moz/context",{"context":name})
+            def page_js(source):
+                return js("const node=document.createElement('script');node.textContent="+json.dumps("document.documentElement.dataset.qaResult=JSON.stringify((()=>{"+source+"})())")+";document.documentElement.append(node);node.remove();return JSON.parse(document.documentElement.dataset.qaResult);")
             call("POST","/url",{"url":lab.as_uri()})
             for width,height in [(1280,900),(420,840)]:
                 call("POST","/window/rect",{"width":width,"height":height})
-                result["fixture"][str(width)]=js(r"""
+                result["fixture"][str(width)]=page_js(r"""
 let count=0, failures=[];
 const choose=(id,v)=>{const x=document.getElementById(id);x.value=v;x.dispatchEvent(new Event('input'))};
 const check=(p,why)=>{if(!p)failures.push({id:current.id,mode:current.mode,density:current.density,orientation:$('orientation').value,state:$('state').value,why})};

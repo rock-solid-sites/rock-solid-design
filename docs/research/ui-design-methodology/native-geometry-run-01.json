@@ -1,0 +1,851 @@
+{
+  "version": "161.0",
+  "cases": [
+    {
+      "id": "join",
+      "modes": {
+        "light": {
+          "background": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "4px",
+            "radiusBottom": "0px",
+            "shadow": "rgb(17, 17, 17) 0px 3px 0px 0px inset",
+            "tag": "vbox",
+            "width": 221
+          },
+          "close": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 20,
+            "radius": "21px",
+            "radiusBottom": "21px",
+            "shadow": "none",
+            "tag": "image",
+            "width": 20
+          },
+          "label": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 27.20001220703125,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "label",
+            "width": 67.06666564941406
+          },
+          "selected": "",
+          "sidebar": false,
+          "tab": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 44,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "tab",
+            "width": 225
+          },
+          "tabsOrientation": "horizontal",
+          "url": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "4px",
+            "radiusBottom": "4px",
+            "shadow": "none",
+            "tag": "moz-urlbar",
+            "width": 814.2999877929688
+          },
+          "urlbarBackground": null,
+          "checks": {
+            "tabRadius": true,
+            "addressRadius": true,
+            "tabTarget": true,
+            "shape": true,
+            "selectionMark": true
+          }
+        },
+        "dark": {
+          "background": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "4px",
+            "radiusBottom": "0px",
+            "shadow": "rgb(255, 255, 255) 0px 3px 0px 0px inset",
+            "tag": "vbox",
+            "width": 221
+          },
+          "close": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 20,
+            "radius": "21px",
+            "radiusBottom": "21px",
+            "shadow": "none",
+            "tag": "image",
+            "width": 20
+          },
+          "label": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 27.20001220703125,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "label",
+            "width": 67.06666564941406
+          },
+          "selected": "",
+          "sidebar": false,
+          "tab": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 44,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "tab",
+            "width": 225
+          },
+          "tabsOrientation": "horizontal",
+          "url": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "4px",
+            "radiusBottom": "4px",
+            "shadow": "none",
+            "tag": "moz-urlbar",
+            "width": 814.2999877929688
+          },
+          "urlbarBackground": null,
+          "checks": {
+            "tabRadius": true,
+            "addressRadius": true,
+            "tabTarget": true,
+            "shape": true,
+            "selectionMark": true
+          }
+        }
+      }
+    },
+    {
+      "id": "island",
+      "modes": {
+        "light": {
+          "background": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "15px",
+            "radiusBottom": "15px",
+            "shadow": "rgb(17, 17, 17) 0px 0px 0px 2px inset",
+            "tag": "vbox",
+            "width": 221
+          },
+          "close": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 20,
+            "radius": "21px",
+            "radiusBottom": "21px",
+            "shadow": "none",
+            "tag": "image",
+            "width": 20
+          },
+          "label": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 27.20001220703125,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "label",
+            "width": 67.06666564941406
+          },
+          "selected": "",
+          "sidebar": false,
+          "tab": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 44,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "tab",
+            "width": 225
+          },
+          "tabsOrientation": "horizontal",
+          "url": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "15px",
+            "radiusBottom": "15px",
+            "shadow": "none",
+            "tag": "moz-urlbar",
+            "width": 814.2999877929688
+          },
+          "urlbarBackground": null,
+          "checks": {
+            "tabRadius": true,
+            "addressRadius": true,
+            "tabTarget": true,
+            "shape": true,
+            "selectionMark": true
+          }
+        },
+        "dark": {
+          "background": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "15px",
+            "radiusBottom": "15px",
+            "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px inset",
+            "tag": "vbox",
+            "width": 221
+          },
+          "close": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 20,
+            "radius": "21px",
+            "radiusBottom": "21px",
+            "shadow": "none",
+            "tag": "image",
+            "width": 20
+          },
+          "label": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 27.20001220703125,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "label",
+            "width": 67.06666564941406
+          },
+          "selected": "",
+          "sidebar": false,
+          "tab": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 44,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "tab",
+            "width": 225
+          },
+          "tabsOrientation": "horizontal",
+          "url": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "15px",
+            "radiusBottom": "15px",
+            "shadow": "none",
+            "tag": "moz-urlbar",
+            "width": 814.2999877929688
+          },
+          "urlbarBackground": null,
+          "checks": {
+            "tabRadius": true,
+            "addressRadius": true,
+            "tabTarget": true,
+            "shape": true,
+            "selectionMark": true
+          }
+        }
+      }
+    },
+    {
+      "id": "rail",
+      "modes": {
+        "light": {
+          "background": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "rgb(17, 17, 17) 0px -3px 0px 0px inset",
+            "tag": "vbox",
+            "width": 221
+          },
+          "close": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 20,
+            "radius": "21px",
+            "radiusBottom": "21px",
+            "shadow": "none",
+            "tag": "image",
+            "width": 20
+          },
+          "label": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 27.20001220703125,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "label",
+            "width": 67.06666564941406
+          },
+          "selected": "",
+          "sidebar": false,
+          "tab": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 44,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "tab",
+            "width": 225
+          },
+          "tabsOrientation": "horizontal",
+          "url": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "moz-urlbar",
+            "width": 814.2999877929688
+          },
+          "urlbarBackground": null,
+          "checks": {
+            "tabRadius": true,
+            "addressRadius": true,
+            "tabTarget": true,
+            "shape": true,
+            "selectionMark": true
+          }
+        },
+        "dark": {
+          "background": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "rgb(255, 255, 255) 0px -3px 0px 0px inset",
+            "tag": "vbox",
+            "width": 221
+          },
+          "close": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 20,
+            "radius": "21px",
+            "radiusBottom": "21px",
+            "shadow": "none",
+            "tag": "image",
+            "width": 20
+          },
+          "label": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 27.20001220703125,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "label",
+            "width": 67.06666564941406
+          },
+          "selected": "",
+          "sidebar": false,
+          "tab": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 44,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "tab",
+            "width": 225
+          },
+          "tabsOrientation": "horizontal",
+          "url": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "moz-urlbar",
+            "width": 814.2999877929688
+          },
+          "urlbarBackground": null,
+          "checks": {
+            "tabRadius": true,
+            "addressRadius": true,
+            "tabTarget": true,
+            "shape": true,
+            "selectionMark": true
+          }
+        }
+      }
+    },
+    {
+      "id": "shingle",
+      "modes": {
+        "light": {
+          "background": {
+            "clip": "polygon(0px 100%, 8px 0px, calc(100% - 8px) 0px, 100% 100%)",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "rgb(17, 17, 17) 0px 3px 0px 0px inset",
+            "tag": "vbox",
+            "width": 221
+          },
+          "close": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 20,
+            "radius": "21px",
+            "radiusBottom": "21px",
+            "shadow": "none",
+            "tag": "image",
+            "width": 20
+          },
+          "label": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 27.20001220703125,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "label",
+            "width": 67.06666564941406
+          },
+          "selected": "",
+          "sidebar": false,
+          "tab": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 44,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "tab",
+            "width": 225
+          },
+          "tabsOrientation": "horizontal",
+          "url": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "moz-urlbar",
+            "width": 814.2999877929688
+          },
+          "urlbarBackground": null,
+          "checks": {
+            "tabRadius": true,
+            "addressRadius": true,
+            "tabTarget": true,
+            "shape": true,
+            "selectionMark": true
+          }
+        },
+        "dark": {
+          "background": {
+            "clip": "polygon(0px 100%, 8px 0px, calc(100% - 8px) 0px, 100% 100%)",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "rgb(255, 255, 255) 0px 3px 0px 0px inset",
+            "tag": "vbox",
+            "width": 221
+          },
+          "close": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 20,
+            "radius": "21px",
+            "radiusBottom": "21px",
+            "shadow": "none",
+            "tag": "image",
+            "width": 20
+          },
+          "label": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 27.20001220703125,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "label",
+            "width": 67.06666564941406
+          },
+          "selected": "",
+          "sidebar": false,
+          "tab": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 44,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "tab",
+            "width": 225
+          },
+          "tabsOrientation": "horizontal",
+          "url": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "moz-urlbar",
+            "width": 814.2999877929688
+          },
+          "urlbarBackground": null,
+          "checks": {
+            "tabRadius": true,
+            "addressRadius": true,
+            "tabTarget": true,
+            "shape": true,
+            "selectionMark": true
+          }
+        }
+      }
+    },
+    {
+      "id": "editorial",
+      "modes": {
+        "light": {
+          "background": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "rgb(17, 17, 17) 0px -2px 0px 0px inset",
+            "tag": "vbox",
+            "width": 221
+          },
+          "close": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 20,
+            "radius": "21px",
+            "radiusBottom": "21px",
+            "shadow": "none",
+            "tag": "image",
+            "width": 20
+          },
+          "label": {
+            "clip": "none",
+            "font": "Georgia, serif",
+            "height": 27.20001220703125,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "label",
+            "width": 71.46665954589844
+          },
+          "selected": "",
+          "sidebar": false,
+          "tab": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 44,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "tab",
+            "width": 225
+          },
+          "tabsOrientation": "horizontal",
+          "url": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "moz-urlbar",
+            "width": 814.2999877929688
+          },
+          "urlbarBackground": null,
+          "checks": {
+            "tabRadius": true,
+            "addressRadius": true,
+            "tabTarget": true,
+            "shape": true,
+            "selectionMark": true
+          }
+        },
+        "dark": {
+          "background": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "rgb(255, 255, 255) 0px -2px 0px 0px inset",
+            "tag": "vbox",
+            "width": 221
+          },
+          "close": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 20,
+            "radius": "21px",
+            "radiusBottom": "21px",
+            "shadow": "none",
+            "tag": "image",
+            "width": 20
+          },
+          "label": {
+            "clip": "none",
+            "font": "Georgia, serif",
+            "height": 27.20001220703125,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "label",
+            "width": 71.46665954589844
+          },
+          "selected": "",
+          "sidebar": false,
+          "tab": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 44,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "tab",
+            "width": 225
+          },
+          "tabsOrientation": "horizontal",
+          "url": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "moz-urlbar",
+            "width": 814.2999877929688
+          },
+          "urlbarBackground": null,
+          "checks": {
+            "tabRadius": true,
+            "addressRadius": true,
+            "tabTarget": true,
+            "shape": true,
+            "selectionMark": true
+          }
+        }
+      }
+    },
+    {
+      "id": "enamel",
+      "modes": {
+        "light": {
+          "background": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "5px",
+            "radiusBottom": "5px",
+            "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.35) 0px -3px 0px 0px inset",
+            "tag": "vbox",
+            "width": 221
+          },
+          "close": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 20,
+            "radius": "21px",
+            "radiusBottom": "21px",
+            "shadow": "none",
+            "tag": "image",
+            "width": 20
+          },
+          "label": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 27.20001220703125,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "label",
+            "width": 67.06666564941406
+          },
+          "selected": "",
+          "sidebar": false,
+          "tab": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 44,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "tab",
+            "width": 225
+          },
+          "tabsOrientation": "horizontal",
+          "url": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "5px",
+            "radiusBottom": "5px",
+            "shadow": "none",
+            "tag": "moz-urlbar",
+            "width": 814.2999877929688
+          },
+          "urlbarBackground": null,
+          "checks": {
+            "tabRadius": true,
+            "addressRadius": true,
+            "tabTarget": true,
+            "shape": true,
+            "selectionMark": true
+          }
+        },
+        "dark": {
+          "background": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "5px",
+            "radiusBottom": "5px",
+            "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.35) 0px -3px 0px 0px inset",
+            "tag": "vbox",
+            "width": 221
+          },
+          "close": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 20,
+            "radius": "21px",
+            "radiusBottom": "21px",
+            "shadow": "none",
+            "tag": "image",
+            "width": 20
+          },
+          "label": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 27.20001220703125,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "label",
+            "width": 67.06666564941406
+          },
+          "selected": "",
+          "sidebar": false,
+          "tab": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 44,
+            "radius": "0px",
+            "radiusBottom": "0px",
+            "shadow": "none",
+            "tag": "tab",
+            "width": 225
+          },
+          "tabsOrientation": "horizontal",
+          "url": {
+            "clip": "none",
+            "font": "sans-serif",
+            "height": 32,
+            "radius": "5px",
+            "radiusBottom": "5px",
+            "shadow": "none",
+            "tag": "moz-urlbar",
+            "width": 814.2999877929688
+          },
+          "urlbarBackground": null,
+          "checks": {
+            "tabRadius": true,
+            "addressRadius": true,
+            "tabTarget": true,
+            "shape": true,
+            "selectionMark": true
+          }
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "baseline": {
+    "background": {
+      "clip": "none",
+      "font": "sans-serif",
+      "height": 32,
+      "radius": "24px",
+      "radiusBottom": "24px",
+      "shadow": "rgba(0, 0, 0, 0.15) 0px 0px 1px 0px, rgba(0, 0, 0, 0.2) 0px 1px 2px 0px",
+      "tag": "vbox",
+      "width": 221
+    },
+    "close": {
+      "clip": "none",
+      "font": "sans-serif",
+      "height": 20,
+      "radius": "21px",
+      "radiusBottom": "21px",
+      "shadow": "none",
+      "tag": "image",
+      "width": 20
+    },
+    "label": {
+      "clip": "none",
+      "font": "sans-serif",
+      "height": 27.20001220703125,
+      "radius": "0px",
+      "radiusBottom": "0px",
+      "shadow": "none",
+      "tag": "label",
+      "width": 67.06666564941406
+    },
+    "selected": "",
+    "sidebar": false,
+    "tab": {
+      "clip": "none",
+      "font": "sans-serif",
+      "height": 44,
+      "radius": "0px",
+      "radiusBottom": "0px",
+      "shadow": "none",
+      "tag": "tab",
+      "width": 225
+    },
+    "tabsOrientation": "horizontal",
+    "url": {
+      "clip": "none",
+      "font": "sans-serif",
+      "height": 32,
+      "radius": "0px",
+      "radiusBottom": "0px",
+      "shadow": "none",
+      "tag": "moz-urlbar",
+      "width": 814.2999877929688
+    },
+    "urlbarBackground": null
+  },
+  "failedChecks": [],
+  "exitCode": 0,
+  "revision": "a073a53cca4c572d5ddc7cea7bd8017ba024f550"
+}

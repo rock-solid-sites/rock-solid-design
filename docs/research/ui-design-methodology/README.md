@@ -1,0 +1,141 @@
+# General UI design methodology — research checkpoint 01
+
+**Date:** 2026-12-06 · **Status:** exploratory research; stages 1–5 consolidated.  
+**Scope:** general-purpose UI design methodology, with Firefox desktop as the controlled experimental surface. This is NOT a proposal to apply the RSS visual identity to Firefox and does not modify the approved RSS website or schematic standards.
+
+## Owner direction and research lineage
+
+The owner explicitly corrected the initial interpretation: transfer the lessons of the RSS research, not its chosen visual details. No palette, font, shape vocabulary, historical style, theme name or final aesthetic is mandated. Earlier RSS work is a methodological antecedent only: [geometric design research](../game-informed-geometry/README.md). Distinguish research, speculative specimens, selected visual directions, implementation and verified results.
+
+The transferable approach is: study construction techniques rather than copy appearances; isolate primitives; compare equivalent specimens; identify meaningful relationships; compose visual grammars; test them across contexts; automate routine deterministic operations; retain agent judgment for identity and exceptions; deliver native, editable artifacts without an unnecessary runtime. Firefox supplies relatively stable functions and interface content, allowing appearance to vary independently of product design.
+
+## Stage 1 — reference inventory
+
+Research leads from the conversation, not a completed source-code audit. Project/version compatibility and links should be checked before implementation. Screenshots were illustrative references, not assets licensed for reuse.
+
+| Source | Extractable research question |
+|---|---|
+| [WaveFox](https://github.com/QNetITQ/WaveFox) | Parameterized tab contours, separators, shadows, icon treatments and independent configuration. |
+| [ShyFox](https://github.com/Naezr/ShyFox) | Visibility, spatial allocation and collapsible browser panels. |
+| [FoxOne](https://github.com/Firnschnee/FoxOne) | Single-row composition under dimensional constraints. |
+| [Boring Fox](https://github.com/ycatsh/boring-fox) | Retro conventions and coherent stylistic integration. |
+| [Stillfox](https://firefoxcss-store.github.io/themes/stillfox/) | Adaptive color and horizontal/vertical orientation. |
+| [Firefox Living Themes](https://github.com/Karam-al-takrity/firefox-living-themes-css) | Expressive palettes, motion and loading indicators. |
+| [FirefoxCSS Store](https://firefoxcss-store.github.io/) | Comparative source inventory; older designs remain useful even if incompatible. |
+| [Lepton](https://github.com/black7375/Firefox-UI-Fix) | Compatibility handling and extensive browser customization. |
+| [MaterialFox](https://github.com/muckSponge/MaterialFox) | Translating an existing design system into browser chrome. |
+| [Firefox Mod Blur](https://github.com/datguypiko/Firefox-Mod-Blur) | Modular independently configurable CSS treatments. |
+| [Catppuccin](https://github.com/catppuccin/firefox) | Consistent palette mapping across surfaces. |
+| [Haiku](https://i18n.haiku-os.org/userguide/data/export/docs/userguide/en/gui.html) | Attached partial-width title bars, stack/tile relationships. |
+| [Ableton Live](https://www.ableton.com/en/live/learn-live/interface/) | Density, alignment, functional color coding. |
+| [Teenage Engineering OP-1](https://teenage.engineering/products/op-1/original/overview) | Visual metaphors, playful graphics, functional animation. |
+| [Blender](https://docs.blender.org/manual/en/latest/editors/preferences/interface.html) | Modular regions, configurable editors and density. |
+| [Windows 95 usability case study](https://chi1996.acm.org/proceedings/desbrief/Sullivan/kds_txt.html) | Relief, recessed fields, low-cost two-tone edges; investigate original UI separately. |
+| [IBM Carbon](https://www.carbondesignsystem.com/building-blocks/foundations/color/overview) | Contextual color tokens and systematic layering. |
+| [Vivaldi](https://vivaldi.com/features/tab-management/) | Nested navigation, grouping and relationships among simultaneous content regions. |
+| [GNOME HIG](https://developer.gnome.org/hig/guidelines/adaptive.html) | Adaptation, progressive disclosure, consistent responsive behavior. |
+| Shape grammars: George Stiny and James Gips, “Shape Grammars and the Generative Specification of Painting and Sculpture” (1972) | Generating design languages through explicit vocabularies and spatial rewrite rules. Bibliographic lead, not a claim of implementing formal shape grammars. |
+| [Mozilla Acorn](https://acorn.firefox.com/) | Raw/base/application/component tokens, interaction and motion guidance, native platform constraints. |
+| [MDN theme manifest](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/theme) | Supported theme colors, images and properties; verify current version and Nova behavior. |
+
+Sources are to be investigated for construction techniques regardless of license; independent implementation, attribution and rights review before redistribution. Do not copy third-party graphics or distinctive screen arrangements.
+
+## Stages 1–2 — primitive vocabulary
+
+| Dimension | Independent parameters and initial specimens |
+|---|---|
+| Geometry | Square, rounded, cut/chamfered, sheared, curved, sloped; per-corner treatment, curvature, slope, proportion, contour, stroke weight, terminals. True affine shear differs from taper/trapezoid. |
+| Surface/material | Flat, gradient, texture, relief, transparency/glass simulation; opacity, fill, edge weights, shadows. |
+| Color | Monochromatic, analogous, complementary, polychromatic, high-saturation; hue, saturation, lightness and semantic color assignments. |
+| Selection | Fill, underline, outline, marker, relief; maintain an identifiable state without motion or color alone. |
+| Spatial organization | Attached, floating, segmented, nested, overlapping. |
+| Typography | Sans, serif, mono, condensed; family, weight, width, tracking, size, case, baseline, alignment, truncation. Native browser typography is a separate implementation constraint. |
+| Icons | Fine/heavy line, solid, geometric, enclosed; stroke, caps, joins, optical size, enclosure and corner treatment. |
+| Density | Compact, standard, spacious; separate control targets, whitespace, label visibility and grouping instead of scaling everything. |
+| Depth | Separated, recessed, raised, layered; boundary, elevation, containment and occlusion. |
+| Texture | Smooth, stipple, grid, hatch, scanlines; compare static rendering and more costly effects only if useful. |
+| Interaction | Resting, hover, pressed, selected, focused, disabled; focus and selection are separate. |
+| Motion | Duration, delay, easing, displacement, opacity, deformation, sequencing; state remains understandable without animation. |
+
+Early laboratory: 4 shapes × 3 surfaces × 4 selection treatments × 4 palettes = 192 parameter combinations. It was an illustrative interactive specimen, not a validated theme engine. Its palette choices (Ocean, Warm Paper, Violet, Industrial) were provisional and must not constrain future exploration.
+
+Six manually composed comparative worlds used identical browser content and shared dark/light, density and orientation controls: Instrument (planar precision), Soft Volume (continuous curves), Editorial (typography and space), Molded (relief), Signal (color blocks), Atmospheric (floating regions/gradient simulation). They were not final theme candidates.
+
+## Stage 3 — composition operations
+
+A composition operation describes relationships rather than local appearance. Specify parameters and invariants explicitly.
+
+| Operation | Parameters | Invariant / concern |
+|---|---|---|
+| Attach | Edge, anchor, offset | Intended shared boundary remains connected. |
+| Nest | Padding, alignment, depth | Child fits parent; overflow policy explicit. |
+| Overlap | Distance, stacking order | No essential control or focus indicator obscured. |
+| Clip | Boundary, mask | No essential information clipped. |
+| Repeat | Count, interval, axis | Predictable rhythm and spacing. |
+| Separate / negative space | Gap, direction | Intended grouping remains recognizable. |
+| Align | Axis, anchor, baseline | Alignment survives resizing. |
+| Transform | Angle, scale, shear, origin | Content remains readable; transform decoration separately if appropriate. |
+| Segment | Count, proportions | Distinct functions remain recognizable. |
+| Subtract | Position, dimensions | Remaining structure stays valid. |
+
+The composition specimen varied attachment, floating, segmentation and overlap; separation/overlap amount; active tab; nested navigation controls; construction guides. Palette and content were held fixed. Complex character can emerge from simple relationships.
+
+Keep **four structures** separate: visible geometry; layout/reserved space; interaction/hit geometry; semantic role, state, reading and focus order. Example: shear a tab's background, not its text; overlap decorative edges, not close buttons. CSS visual ordering is not equivalent to logical navigation order.
+
+## Stage 4 — visual grammar
+
+Tokens are values; a grammar defines how values, shapes, relationships and operations are applied.
+
+Grammar categories: vocabulary, syntax, hierarchy, semantics, variation, exceptions, transformation, invariants. Three rule classes: functional/accessibility invariants; identity rules (recognizable construction); free parameters (allowed variability). Family resemblance rather than uniformity. Exceptional shapes must have a reason, e.g. distinct status indicator in a rectilinear system.
+
+Four component-family specimens: Continuous (nested curves), Planar (aligned fine boundaries), Mechanical (fitted relief), Typographic (hierarchy and selective rules). Common components: tab, input, button, toggle, notification. Five manually drawn comparative browser grammars: Joinery (shared edges), Strata (recessed planes), Chromatic (semantic color blocks), Typeset (editorial alignment), Ribbon (continuous navigation). Common states: normal, focused URL, menu open, light/dark. Names and appearance remain research hypotheses, not approvals.
+
+Validation tasks:
+- Reconstruction: reproduce an existing component from rules.
+- Extension: unfamiliar agent constructs a withheld component from rules alone.
+- Transformation: change orientation, density, color mode while preserving identity.
+- Mutation: change one decision without unrelated changes.
+- Accessibility: actual text contrast, focus, target geometry, native behavior.
+- Independence: transfer to an interface other than Firefox without copying its layout.
+
+Additional evaluation: recognition of active state, legibility at native size, coherence, adaptability, range of expressiveness, implementation cost, maintenance durability, successful design changes per unit of agent effort. Compare against direct native CSS/SVG authoring and manually designed interfaces with equal tasks/content. Aesthetic judgment is not reducible to contrast tests.
+
+## Stage 5 — executable grammar proof of concept
+
+The conversation implemented a deterministic interactive generator (not a persistent app) using four families: Joinery (attached top rule), Islands (independent rounded outlines), Rail (segmented/underline), Shingle (overlapping sloped edge). See [generator-core.mjs](generator-core.mjs) for the preserved calculation and export core. UI mockup itself was authored in chat; the file is not the original interactive renderer or a Firefox installer.
+
+Inputs: integer seed 0–63, family, light/dark, compact/normal/spacious, independent hue rotation 0–359; active tab and normal/URL focus/download panel state in preview. Outputs: frame/bar/active/field/panel colors and text roles, selection/focus indicators, tab dimensions and contour parameters, JSON and preliminary manifest. Same inputs produce same output; hue mutation leaves geometry intact. Seed is deterministic variation, not a measure of aesthetic quality.
+
+Batch design: 64 × 4 × 2 × 3 = 1,536 configurations at hue shift 0. Numeric checks: five text pairings at 4.5:1, selection and focus pairings at 3:1, approximate fixed-width tab fit, minimum tab height, approximate close-control visibility. Intentional bad text pairing and exaggerated width should fail. These are limited model checks, not accessibility certification or actual browser rendering tests.
+
+Known limitations discovered on checkpoint review:
+- The preview uses frame text on inactive Shingle tabs filled with toolbar color; original checks evaluate frame text against frame color, not the actual pair. Verify actual rendered color pairings.
+- Original selection check compares against active fill only; adjacent surfaces and every state need checking.
+- Fixed-width fit and close-control tests are arithmetic proxies, not real layout, hit-target or occlusion tests. Real text widths, clipping, menu focus and keyboard order are not checked.
+- The original 600×260 SVG viewport may clip the downloads panel at spacious density; validate complete rendered bounds.
+- No actual Firefox version was tested; native theme property mapping, manifest compatibility, Nova behavior and fallback need verification.
+- Four manually authored grammar families do not yet establish that an unfamiliar agent can author new grammars or that the representation covers broad aesthetic diversity.
+- Hue shift and responsive layouts are not included in the 1,536-case batch. No claims of WCAG compliance or passing browser tests.
+- No exact archived screenshots or full original interactive SVG renderer are included here. Preserve the prototypes' concepts and algorithm, then build a persistent preview.
+
+## Architecture and decision register
+
+Proposed layers: intent → vocabulary + composition operations → grammar (rules and constraints) → component construction (visual, layout, interaction, semantic) → platform-specific output. Keep authoring representation independent from delivery format. Structured data and simple deterministic operations are enough for the next experiment; no new DSL, runtime, framework, or external service selected.
+
+Deterministic responsibilities: geometry, palette derivation, contrast, constraint checking, known state construction. Agent judgment: visual metaphor, identity, exceptions, hierarchy, aesthetic coherence and functional appropriateness. Retain inspectable editable output and low-level escape hatches. Measure authoring effort, revisions, verification, bytes/DOM complexity and runtime cost.
+
+Firefox output tracks:
+- Native theme manifest: supported palette, images and light/dark variants; verify current documentation.
+- Optional userChrome.css: contour, attachment, spacing, typography, overlap and deeper geometry. Unsupported customization can break on browser updates. Keep native theme usable independently.
+- Preserve native browser functions, keyboard behavior, accessibility, private browsing indicators, security affordances, horizontal/vertical tabs, narrow windows and groups. Do not style arbitrary webpage content.
+
+## Resume here — production experiment
+
+1. Preserve this research and generator core; establish a versioned, standalone preview with explicit grammar schema and component renderer.
+2. Verify Firefox version-specific supported properties and inspect current native UI structure, then define baseline screenshots and fixtures. Do not assume older Proton or newer Nova-specific claims without verifying target release.
+3. Expand grammars into genuinely different visual worlds, not only palette or rounded-corner permutations. Hold content and states constant; include non-geometric sources and distinct composition, typography, material and motion.
+4. Generate complete theme specimens: tabs (horizontal/vertical, pinned/grouped/overflow), navigation, address bar and suggestions, bookmarks, menus, popups, downloads, sidebar, dialogs, context menus, private/inactive/focus states.
+5. Produce native manifest and optional CSS; validate actual browser rendering at native scale, both modes, multiple densities and widths, Windows first. Test keyboard navigation, contrast, focus visibility, hit targets, occlusion, disabled state and reduced motion.
+6. Run withheld-component and cross-platform extension tests against equivalent manual authoring; measure quality, human/agent effort and maintenance cost. Only then choose a design, implementation dependencies or public theme release.
+
+**Stop condition at this checkpoint:** research consolidated; no theme identity approved, no complete theme built, no real-browser acceptance tests completed. Do not resume by re-cataloguing the same primitives or importing the RSS aesthetic.

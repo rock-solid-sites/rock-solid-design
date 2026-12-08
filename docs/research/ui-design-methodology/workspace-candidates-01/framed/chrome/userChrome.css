@@ -1,0 +1,117 @@
+/* Framed workspace — native Firefox 162 visual candidate, not a release.
+ * Original CSS; no runtime. Keep controls and security/automation indicators native.
+ * Normal and compact horizontal chrome; forced colors and private windows use native fallback.
+ */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+@media (forced-colors: none) {
+:root:not([privatebrowsingmode]) {
+  --ws-frame: #dce2e9;
+  --ws-surface: #f6f8fa;
+  --ws-field: #ffffff;
+  --ws-ink: #232d37;
+  --ws-muted: #53606e;
+  --ws-line: #c5ced7;
+  --ws-accent: #4665a4;
+  --ws-hover: #d9e2eb;
+  --toolbar-bgcolor: var(--ws-surface) !important;
+  --toolbar-color: var(--ws-ink) !important;
+  --toolbarbutton-icon-fill: var(--ws-muted) !important;
+  --toolbarbutton-hover-background: var(--ws-hover) !important;
+  --toolbarbutton-active-background: var(--ws-hover) !important;
+  --toolbar-field-background-color: var(--ws-field) !important;
+  --toolbar-field-color: var(--ws-ink) !important;
+  --toolbar-field-border-color: var(--ws-line) !important;
+  --toolbar-field-focus-background-color: var(--ws-field) !important;
+  --toolbar-field-focus-color: var(--ws-ink) !important;
+  --toolbar-field-focus-border-color: var(--ws-accent) !important;
+  --arrowpanel-background: var(--ws-surface) !important;
+  --arrowpanel-color: var(--ws-ink) !important;
+  --arrowpanel-border-color: var(--ws-line) !important;
+  --arrowpanel-border-radius: 10px !important;
+  --panel-separator-color: var(--ws-line) !important;
+  --lwt-sidebar-background-color: var(--ws-surface) !important;
+  --lwt-sidebar-text-color: var(--ws-ink) !important;
+  --lwt-sidebar-border-color: var(--ws-line) !important;
+  --tab-selected-bgcolor: var(--ws-surface) !important;
+  --tab-selected-textcolor: var(--ws-ink) !important;
+  --tab-selected-outline-color: var(--ws-accent) !important;
+  --tab-selected-shadow: none !important;
+  --lwt-text-color: var(--ws-ink) !important;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([privatebrowsingmode]) {
+  --ws-frame: #202735;
+  --ws-surface: #303a4b;
+  --ws-field: #202832;
+  --ws-ink: #ecf0f5;
+  --ws-muted: #bfcbd8;
+  --ws-line: #485767;
+  --ws-accent: #a8baff;
+  --ws-hover: #3c4b59;
+}}
+:root:not([privatebrowsingmode]) #navigator-toolbox {
+  background: var(--ws-frame) !important;
+  color: var(--ws-ink) !important;
+  border-bottom: 1px solid var(--ws-line) !important;
+}
+:root:not([privatebrowsingmode]) :is(#nav-bar,#PersonalToolbar) {
+  background: var(--ws-surface) !important;
+  color: var(--ws-ink) !important;
+  border-color: transparent !important;
+}
+:root:not([privatebrowsingmode]) #TabsToolbar {
+  background: var(--ws-frame) !important;
+  color: var(--ws-ink) !important;
+}
+:root:not([privatebrowsingmode]) #urlbar-background {
+  border-radius: 10px !important;
+}
+:root:not([privatebrowsingmode]) .toolbarbutton-1 > :is(.toolbarbutton-icon,.toolbarbutton-badge-stack) {
+  border-radius: 6px !important;
+}
+:root:not([privatebrowsingmode]) :is(#sidebar-box,#sidebar-main) {
+  background-color: var(--ws-surface) !important;
+  color: var(--ws-ink) !important;
+}
+:root:not([privatebrowsingmode]) #sidebar-splitter {
+  border-color: var(--ws-line) !important;
+}
+/* Keep the selection geometry on the painted background, never the input target. */
+@media not -moz-pref("sidebar.verticalTabs") {
+:root:not([privatebrowsingmode]) #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([multiselected]):not([movingtab]):not(tab-group .tabbrowser-tab):not(tab-split-view-wrapper .tabbrowser-tab) .tab-content {
+  color: var(--ws-ink) !important;
+}
+:root:not([privatebrowsingmode]) #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([multiselected]):not([movingtab]):not(tab-group .tabbrowser-tab):not(tab-split-view-wrapper .tabbrowser-tab)[visuallyselected] .tab-background {
+  background: var(--ws-surface) !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  border: 1px solid var(--ws-line) !important;
+  border-block-end: 2px solid var(--ws-accent) !important;
+}
+:root:not([privatebrowsingmode]) #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([visuallyselected]):not([multiselected]):not([movingtab]):not(tab-group .tabbrowser-tab):not(tab-split-view-wrapper .tabbrowser-tab):hover .tab-background {
+  background: var(--ws-hover) !important;
+}
+:root:not([privatebrowsingmode]) #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:focus-visible .tab-content {
+  outline: 2px solid var(--ws-accent) !important;
+  outline-offset: -3px !important;
+  border-radius: 5px !important;
+}
+}
+/* A quiet outer frame, with the page and sidebar inside a single inset body. */
+:root:not([privatebrowsingmode]) #browser {
+  background: var(--ws-frame) !important;
+  padding: 5px 6px 6px !important;
+  gap: 0 !important;
+}
+:root:not([privatebrowsingmode]) #appcontent {
+  border: 1px solid var(--ws-line) !important;
+  border-radius: 9px !important;
+  overflow: clip !important;
+}
+:root:not([privatebrowsingmode]) #sidebar-box {
+  border: 1px solid var(--ws-line) !important;
+  border-radius: 9px !important;
+}
+}}

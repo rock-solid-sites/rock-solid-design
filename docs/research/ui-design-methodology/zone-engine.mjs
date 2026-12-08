@@ -38,13 +38,17 @@ function compile(config){
   const upper=[],lower=[],loose=[];
   const states=g.tabs.map((t,i)=>{const anchor=i===selected?g.activeAnchor:g.inactiveAnchor;const p=pre[i][anchor];if(anchor==="upper")upper.push(p);else if(anchor==="lower")lower.push(p);else loose.push({d:p,active:i===selected});return anchor});
   const result={g,selected,states,upper:contour(g,upper,"upper"),lower:contour(g,lower,"lower"),loose,parts:{upper,lower}};
-  // Bounded by visible tab count; never includes palette or user-provided text.
+  // Bounded by 16 states and visible tab count; never includes palette or user-provided text.
+  if(cache.size>=16)cache.delete(cache.keys().next().value);
   cache.set(selected,result);return result;
  }
  return {g,frame,cache};
 }
 function uncached(config,selected){const g=geometry(config);const upper=[],lower=[],loose=[];const states=g.tabs.map((t,i)=>{const anchor=i===selected?g.activeAnchor:g.inactiveAnchor;if(anchor==="upper")upper.push(profile(g,t,"upper"));else if(anchor==="lower")lower.push(profile(g,t,"lower"));else loose.push({d:free(g,t,anchor),active:i===selected});return anchor});return {g,selected,states,upper:contour(g,upper,"upper"),lower:contour(g,lower,"lower"),loose,parts:{upper,lower}}}
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]))}
+function luminance(hex){const v=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+function contrast(a,b){const l=luminance(a),r=luminance(b);return (Math.max(l,r)+.05)/(Math.min(l,r)+.05)}
+function marker(p,anchor){const fill=anchor==="upper"?p.upper:anchor==="lower"?p.lower:p.selected;return contrast(p.mark,fill)>=3?p.mark:contrast("#111111",fill)>=3?"#111111":"#ffffff"}
 function render(frame,p,{batched=true,labels=true}={}){
  const {g,states,selected,upper,lower,loose,parts}=frame;
  const path=(d,fill,extra="")=>'<path d="'+d+'" fill="'+fill+'"'+extra+'/>';
@@ -54,11 +58,11 @@ function render(frame,p,{batched=true,labels=true}={}){
  const shapeMarkup=upperFill+lowerFill+trace(upper.edge)+trace(lower.edge)+loose.map(x=>path(x.d,x.active?p.selected:p.loose)).join("");
  const markY=states[selected]==="upper"?g.upper+g.depth-4:states[selected]==="lower"?g.lower-g.depth+4:g.upper+7;
  const t=g.tabs[selected];
- const indicator=path("M"+xy(t.x+6,markY)+L(t.x+t.w-6,markY),"none",' stroke="'+p.mark+'" stroke-width="2.5" stroke-linecap="round"');
+ const indicator=path("M"+xy(t.x+6,markY)+L(t.x+t.w-6,markY),"none",' stroke="'+marker(p,states[selected])+'" stroke-width="2.5" stroke-linecap="round"');
  const labelMarkup=labels?g.tabs.map((v,i)=>{const anchor=states[i];const fill=anchor==="upper"?p.upperText:anchor==="lower"?p.lowerText:i===selected?p.selectedText:p.looseText;const yy=anchor==="upper"?g.upper+g.depth/2:anchor==="lower"?g.lower-g.depth/2:(g.upper+g.lower)/2;const label=["Research","References","Notes","Archive","Sources","Drafts"][i%6];return '<text x="'+n(v.x+v.w/2)+'" y="'+n(yy+4)+'" fill="'+fill+'" text-anchor="middle" font-size="'+(g.count>8?9:12)+'" font-weight="'+(i===selected?650:400)+'">'+esc(v.w<65?label.slice(0,1):label)+'</text>'}).join(""):"";
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+g.width+' 116" width="'+g.width+'" height="116" font-family="system-ui,sans-serif"><rect width="'+g.width+'" height="116" fill="'+p.zone+'"/>'+shapeMarkup+indicator+labelMarkup+'<path d="M'+n(g.width-22)+' 39v14m-7-7h14" stroke="'+p.zoneText+'" stroke-width="1.5" fill="none"/><rect x="96" y="79" width="'+(g.width-145)+'" height="28" rx="5" fill="'+p.field+'"/><text x="108" y="97" font-size="12" fill="'+p.fieldText+'">example.com/research</text><path d="M23 85l-8 8 8 8m-8-8h20m14 0h19m-7-8 8 8-8 8" fill="none" stroke="'+p.lowerText+'" stroke-width="1.7"/><path d="M'+n(g.width-30)+' 85h15m-15 8h15m-15 8h15" fill="none" stroke="'+p.lowerText+'" stroke-width="1.5"/></svg>';
 }
-return {geometry,profile,compile,uncached,render,layouts,anchors,junctions};
+return {geometry,profile,compile,uncached,render,layouts,anchors,junctions,contrast,marker};
 };
 export const palettes={
   "Index": {

@@ -42,11 +42,11 @@ def run(ff,themes,out,names):
           with tempfile.TemporaryDirectory(prefix="headed-theme-") as temp:
             root=pathlib.Path(temp)
             if name!="nova":shutil.copytree(themes/name/"chrome",root/"chrome")
-            prefs={"toolkit.legacyUserProfileCustomizations.stylesheets":True,"browser.startup.page":1,"browser.startup.homepage":"|".join(urls),"browser.tabs.warnOnClose":False,"browser.toolbars.bookmarks.visibility":"always","browser.newtabpage.enabled":False,"browser.uidensity":0,"browser.compactmode.show":True,"sidebar.verticalTabs":False,"browser.aboutwelcome.enabled":False,"browser.shell.checkDefaultBrowser":False,"browser.startup.homepage_override.mstone":"ignore","browser.startup.firstrunSkipsHomepage":True,"datareporting.policy.dataSubmissionEnabled":False,"browser.places.importBookmarksHTML":True,"extensions.activeThemeID":"firefox-compact-"+mode+"@mozilla.org","ui.systemUsesDarkTheme":int(mode=="dark"),**fixture.CONFIG[name]}
+            prefs={"toolkit.legacyUserProfileCustomizations.stylesheets":True,"browser.startup.page":0,"browser.startup.homepage":urls[0],"browser.tabs.warnOnClose":False,"browser.toolbars.bookmarks.visibility":"always","browser.newtabpage.enabled":False,"browser.uidensity":0,"browser.compactmode.show":True,"sidebar.verticalTabs":False,"browser.aboutwelcome.enabled":False,"browser.shell.checkDefaultBrowser":False,"browser.startup.homepage_override.mstone":"ignore","browser.startup.firstrunSkipsHomepage":True,"datareporting.policy.dataSubmissionEnabled":False,"browser.places.importBookmarksHTML":True,"extensions.activeThemeID":"firefox-compact-"+mode+"@mozilla.org","ui.systemUsesDarkTheme":int(mode=="dark"),**fixture.CONFIG[name]}
             (root/"user.js").write_text("\n".join("user_pref("+json.dumps(k)+", "+json.dumps(v)+");" for k,v in prefs.items())+"\n")
             (root/"bookmarks.html").write_text('<!DOCTYPE NETSCAPE-Bookmark-file-1><META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8"><TITLE>Bookmarks</TITLE><H1>Bookmarks</H1><DL><p><DT><H3 PERSONAL_TOOLBAR_FOLDER="true">Bookmarks Toolbar</H3><DL><p>'+''.join(f'<DT><A HREF="{url}">{label}</A>' for url,label in zip(urls,["Research","Reference","Issues","Reading","Archive"]))+'</DL><p></DL><p>')
             log=root/"firefox.log"
-            with log.open("w") as l:proc=subprocess.Popen([ff,"--no-remote","--profile",str(root)],stdout=l,stderr=l,env={k:v for k,v in os.environ.items() if k not in ["MOZ_HEADLESS","MOZ_REMOTE_ALLOW_SYSTEM_ACCESS"]})
+            with log.open("w") as l:proc=subprocess.Popen([ff,"--no-remote","--profile",str(root),"--new-window",urls[0]],stdout=l,stderr=l,env={k:v for k,v in os.environ.items() if k not in ["MOZ_HEADLESS","MOZ_REMOTE_ALLOW_SYSTEM_ACCESS"]})
             try:
                 window=None
                 for _ in range(80):
@@ -57,7 +57,13 @@ def run(ff,themes,out,names):
                 if not window:raise RuntimeError("No Firefox window")
                 xdo("windowmove",window,0,0);xdo("windowsize",window,1280,800);xdo("windowfocus",window)
                 # Allow homepage tabs, favicons, bookmarks and layout to settle.
-                time.sleep(2.2);xdo("key","ctrl+2");time.sleep(.7);xdo("mousemove",1160,780)
+                time.sleep(1.5)
+                for url in urls[1:]:
+                    xdo("key","--clearmodifiers","ctrl+t");time.sleep(.1);xdo("type","--clearmodifiers","--delay","0",url);xdo("key","Return");time.sleep(.25)
+                time.sleep(.5);xdo("key","--clearmodifiers","alt+2");time.sleep(.3)
+                if "CSS reference" not in xdo("getwindowname",window):
+                    xdo("mousemove",330,{"nova":22,"wavefox":16,"anti-nova":22,"custom":71}[name]);xdo("click",1);time.sleep(.4)
+                xdo("mousemove",1160,780)
                 title=xdo("getwindowname",window);rec["title"]=title
                 if "CSS reference" not in title:raise RuntimeError("Incorrect selected page: "+title)
                 def capture(label):

@@ -44,8 +44,11 @@ const inspect=t=>{const b=t.querySelector('.tab-background'),c=t.querySelector('
 const toolbar=document.getElementById('TabsToolbar'),nav=document.getElementById('nav-bar'),tabs=document.getElementById('tabbrowser-tabs');
 return {zone:box(toolbar),nav:box(nav),navFill:getComputedStyle(nav).backgroundColor,orient:tabs.getAttribute('orient'),overflow:document.getElementById('tabbrowser-arrowscrollbox').hasAttribute('overflowing'),tabs:[...gBrowser.tabs].map(inspect)};
 """
-            move=r"""const t=gBrowser.tabs[arguments[0]],r=t.getBoundingClientRect();window.windowUtils.sendMouseEvent('mousemove',r.x+r.width/2,r.y+r.height/2,0,0,0);"""
-            leave="""window.windowUtils.sendMouseEvent('mousemove',500,65,0,0,0);"""
+            def pointer(x,y):
+                call("POST","/actions",{"actions":[{"type":"pointer","id":"zone-mouse","parameters":{"pointerType":"mouse"},"actions":[{"type":"pointerMove","duration":0,"origin":"viewport","x":int(x),"y":int(y)}]}]})
+            def hover_tab(index):
+                x,y,w,h=js("const r=gBrowser.tabs[arguments[0]].getBoundingClientRect();return [r.x,r.y,r.width,r.height];",[index]);pointer(x+w/2,y+h/2)
+            def leave_tab():pointer(500,65)
             focus="""const t=gBrowser.tabs[arguments[0]];Services.focus.setFocus(t,Components.interfaces.nsIFocusManager.FLAG_BYKEY);"""
             capture=r"""
 const c=document.createElementNS('http://www.w3.org/1999/xhtml','canvas');c.width=innerWidth;c.height=85;const ctx=c.getContext('2d');ctx.drawWindow(window,0,0,c.width,c.height,'white');return c.toDataURL('image/png').split(',')[1];
@@ -66,17 +69,17 @@ const c=document.createElementNS('http://www.w3.org/1999/xhtml','canvas');c.widt
                     xpi=root/(active_world+".xpi")
                     with zipfile.ZipFile(xpi,"w") as z:z.writestr("manifest.json",json.dumps(manifest))
                     context("content");call("POST","/moz/addon/install",{"path":str(xpi),"temporary":True});context("chrome")
-                js("Services.prefs.setIntPref('ui.systemUsesDarkTheme',arguments[0]);",[int(item["mode"]=="dark")]);js(leave);time.sleep(.1)
+                js("Services.prefs.setIntPref('ui.systemUsesDarkTheme',arguments[0]);",[int(item["mode"]=="dark")]);leave_tab();time.sleep(.1)
                 b=js(measure);js(sheet,[item["css"],True])
                 try:
                     a=js(measure);flags=check(b,a,item)
-                    js(move,[0]);time.sleep(.04);h=js(measure)
-                    js(leave);js(focus,[1]);f=js(measure)
+                    hover_tab(0);time.sleep(.04);h=js(measure)
+                    leave_tab();js(focus,[1]);f=js(measure)
                     extra={"hoverMatched":h["tabs"][0]["hover"],"hoverChanged":h["tabs"][0]["fill"]!=a["tabs"][0]["fill"],"focusMatched":f["tabs"][1]["focusVisible"],"focusOutline":f["tabs"][1]["focusOutline"]=="solid" and f["tabs"][1]["focusWidth"]=="2px"}
                     result["cases"].append({k:item[k] for k in ["world","topology","mode","junction"]}|{"checks":flags,"states":extra,"clips":[t["clip"] for t in a["tabs"]]})
                     if item["topology"]=="opposing" and item["junction"]!="rounded":
                         # Move focus away from tab for visual specimen; capture actual native window.
-                        js("gURLBar.focus();");js(leave);time.sleep(.05)
+                        js("gURLBar.focus();");leave_tab();time.sleep(.05)
                         result["captures"][item["world"]+"-"+item["mode"]]=js(capture)
                 finally:js(sheet,[item["css"],False])
             # Re-run with no sheet as an injected negative control: geometry and clip assertions must detect absence.

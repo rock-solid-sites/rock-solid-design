@@ -1,0 +1,877 @@
+{
+  "cases": [
+    {
+      "world": "Index",
+      "mode": "light",
+      "junction": "flare",
+      "space": "distributed",
+      "direction": "right",
+      "passed": 18,
+      "total": 18,
+      "sample": {
+        "far": [
+          193,
+          172,
+          145
+        ],
+        "tabs": [
+          {
+            "center": [
+              193,
+              172,
+              145
+            ],
+            "edge": [
+              193,
+              172,
+              145
+            ],
+            "host": [
+              48,
+              34,
+              29
+            ],
+            "selected": false
+          },
+          {
+            "center": [
+              244,
+              234,
+              213
+            ],
+            "edge": [
+              193,
+              172,
+              145
+            ],
+            "host": [
+              48,
+              35,
+              30
+            ],
+            "selected": true
+          },
+          {
+            "center": [
+              193,
+              172,
+              145
+            ],
+            "edge": [
+              193,
+              172,
+              145
+            ],
+            "host": [
+              48,
+              34,
+              29
+            ],
+            "selected": false
+          }
+        ]
+      }
+    },
+    {
+      "world": "Index",
+      "mode": "dark",
+      "junction": "flare",
+      "space": "distributed",
+      "direction": "right",
+      "passed": 18,
+      "total": 18,
+      "sample": {
+        "far": [
+          138,
+          103,
+          89
+        ],
+        "tabs": [
+          {
+            "center": [
+              138,
+              103,
+              89
+            ],
+            "edge": [
+              138,
+              103,
+              89
+            ],
+            "host": [
+              42,
+              32,
+              32
+            ],
+            "selected": false
+          },
+          {
+            "center": [
+              89,
+              67,
+              57
+            ],
+            "edge": [
+              138,
+              103,
+              89
+            ],
+            "host": [
+              43,
+              33,
+              32
+            ],
+            "selected": true
+          },
+          {
+            "center": [
+              138,
+              103,
+              89
+            ],
+            "edge": [
+              138,
+              103,
+              89
+            ],
+            "host": [
+              42,
+              32,
+              32
+            ],
+            "selected": false
+          }
+        ]
+      }
+    },
+    {
+      "world": "Index",
+      "mode": "light",
+      "junction": "flare",
+      "space": "pocket",
+      "direction": "right",
+      "passed": 18,
+      "total": 18,
+      "sample": {
+        "far": [
+          48,
+          35,
+          30
+        ],
+        "tabs": [
+          {
+            "center": [
+              48,
+              35,
+              30
+            ],
+            "edge": [
+              48,
+              35,
+              30
+            ],
+            "host": [
+              48,
+              34,
+              29
+            ],
+            "selected": false
+          },
+          {
+            "center": [
+              244,
+              234,
+              213
+            ],
+            "edge": [
+              193,
+              172,
+              145
+            ],
+            "host": [
+              48,
+              35,
+              30
+            ],
+            "selected": true
+          },
+          {
+            "center": [
+              48,
+              35,
+              30
+            ],
+            "edge": [
+              48,
+              35,
+              30
+            ],
+            "host": [
+              48,
+              34,
+              29
+            ],
+            "selected": false
+          }
+        ]
+      }
+    },
+    {
+      "world": "Index",
+      "mode": "dark",
+      "junction": "flare",
+      "space": "pocket",
+      "direction": "right",
+      "passed": 18,
+      "total": 18,
+      "sample": {
+        "far": [
+          43,
+          33,
+          32
+        ],
+        "tabs": [
+          {
+            "center": [
+              43,
+              33,
+              32
+            ],
+            "edge": [
+              43,
+              33,
+              32
+            ],
+            "host": [
+              42,
+              32,
+              32
+            ],
+            "selected": false
+          },
+          {
+            "center": [
+              89,
+              67,
+              57
+            ],
+            "edge": [
+              138,
+              103,
+              89
+            ],
+            "host": [
+              43,
+              33,
+              32
+            ],
+            "selected": true
+          },
+          {
+            "center": [
+              43,
+              33,
+              32
+            ],
+            "edge": [
+              43,
+              33,
+              32
+            ],
+            "host": [
+              42,
+              32,
+              32
+            ],
+            "selected": false
+          }
+        ]
+      }
+    },
+    {
+      "world": "Register",
+      "mode": "light",
+      "junction": "slope",
+      "space": "distributed",
+      "direction": "right",
+      "passed": 18,
+      "total": 18,
+      "sample": {
+        "far": [
+          189,
+          199,
+          211
+        ],
+        "tabs": [
+          {
+            "center": [
+              189,
+              199,
+              211
+            ],
+            "edge": [
+              189,
+              199,
+              211
+            ],
+            "host": [
+              31,
+              49,
+              90
+            ],
+            "selected": false
+          },
+          {
+            "center": [
+              246,
+              233,
+              207
+            ],
+            "edge": [
+              246,
+              233,
+              207
+            ],
+            "host": [
+              31,
+              49,
+              90
+            ],
+            "selected": true
+          },
+          {
+            "center": [
+              189,
+              199,
+              211
+            ],
+            "edge": [
+              189,
+              199,
+              211
+            ],
+            "host": [
+              31,
+              49,
+              90
+            ],
+            "selected": false
+          }
+        ]
+      }
+    },
+    {
+      "world": "Register",
+      "mode": "dark",
+      "junction": "slope",
+      "space": "distributed",
+      "direction": "right",
+      "passed": 18,
+      "total": 18,
+      "sample": {
+        "far": [
+          124,
+          141,
+          164
+        ],
+        "tabs": [
+          {
+            "center": [
+              124,
+              141,
+              164
+            ],
+            "edge": [
+              124,
+              141,
+              164
+            ],
+            "host": [
+              17,
+              29,
+              54
+            ],
+            "selected": false
+          },
+          {
+            "center": [
+              38,
+              49,
+              75
+            ],
+            "edge": [
+              38,
+              49,
+              75
+            ],
+            "host": [
+              17,
+              29,
+              54
+            ],
+            "selected": true
+          },
+          {
+            "center": [
+              124,
+              141,
+              164
+            ],
+            "edge": [
+              124,
+              141,
+              164
+            ],
+            "host": [
+              17,
+              29,
+              54
+            ],
+            "selected": false
+          }
+        ]
+      }
+    },
+    {
+      "world": "Register",
+      "mode": "light",
+      "junction": "parallel",
+      "space": "distributed",
+      "direction": "right",
+      "passed": 18,
+      "total": 18,
+      "sample": {
+        "far": [
+          189,
+          199,
+          211
+        ],
+        "tabs": [
+          {
+            "center": [
+              189,
+              199,
+              211
+            ],
+            "edge": [
+              189,
+              199,
+              211
+            ],
+            "host": [
+              31,
+              49,
+              90
+            ],
+            "selected": false
+          },
+          {
+            "center": [
+              246,
+              233,
+              207
+            ],
+            "edge": [
+              246,
+              233,
+              207
+            ],
+            "host": [
+              31,
+              49,
+              90
+            ],
+            "selected": true
+          },
+          {
+            "center": [
+              189,
+              199,
+              211
+            ],
+            "edge": [
+              189,
+              199,
+              211
+            ],
+            "host": [
+              31,
+              49,
+              90
+            ],
+            "selected": false
+          }
+        ]
+      }
+    },
+    {
+      "world": "Register",
+      "mode": "dark",
+      "junction": "parallel",
+      "space": "distributed",
+      "direction": "right",
+      "passed": 18,
+      "total": 18,
+      "sample": {
+        "far": [
+          124,
+          141,
+          164
+        ],
+        "tabs": [
+          {
+            "center": [
+              124,
+              141,
+              164
+            ],
+            "edge": [
+              124,
+              141,
+              164
+            ],
+            "host": [
+              17,
+              29,
+              54
+            ],
+            "selected": false
+          },
+          {
+            "center": [
+              38,
+              49,
+              75
+            ],
+            "edge": [
+              38,
+              49,
+              75
+            ],
+            "host": [
+              17,
+              29,
+              54
+            ],
+            "selected": true
+          },
+          {
+            "center": [
+              124,
+              141,
+              164
+            ],
+            "edge": [
+              124,
+              141,
+              164
+            ],
+            "host": [
+              17,
+              29,
+              54
+            ],
+            "selected": false
+          }
+        ]
+      }
+    },
+    {
+      "world": "Register",
+      "mode": "light",
+      "junction": "parallel",
+      "space": "distributed",
+      "direction": "left",
+      "passed": 18,
+      "total": 18,
+      "sample": {
+        "far": [
+          189,
+          199,
+          211
+        ],
+        "tabs": [
+          {
+            "center": [
+              189,
+              199,
+              211
+            ],
+            "edge": [
+              189,
+              199,
+              211
+            ],
+            "host": [
+              31,
+              49,
+              90
+            ],
+            "selected": false
+          },
+          {
+            "center": [
+              246,
+              233,
+              207
+            ],
+            "edge": [
+              189,
+              199,
+              211
+            ],
+            "host": [
+              31,
+              49,
+              90
+            ],
+            "selected": true
+          },
+          {
+            "center": [
+              189,
+              199,
+              211
+            ],
+            "edge": [
+              189,
+              199,
+              211
+            ],
+            "host": [
+              31,
+              49,
+              90
+            ],
+            "selected": false
+          }
+        ]
+      }
+    },
+    {
+      "world": "Register",
+      "mode": "dark",
+      "junction": "parallel",
+      "space": "distributed",
+      "direction": "left",
+      "passed": 18,
+      "total": 18,
+      "sample": {
+        "far": [
+          124,
+          141,
+          164
+        ],
+        "tabs": [
+          {
+            "center": [
+              124,
+              141,
+              164
+            ],
+            "edge": [
+              124,
+              141,
+              164
+            ],
+            "host": [
+              17,
+              29,
+              54
+            ],
+            "selected": false
+          },
+          {
+            "center": [
+              38,
+              49,
+              75
+            ],
+            "edge": [
+              124,
+              141,
+              164
+            ],
+            "host": [
+              17,
+              29,
+              54
+            ],
+            "selected": true
+          },
+          {
+            "center": [
+              124,
+              141,
+              164
+            ],
+            "edge": [
+              124,
+              141,
+              164
+            ],
+            "host": [
+              17,
+              29,
+              54
+            ],
+            "selected": false
+          }
+        ]
+      }
+    },
+    {
+      "world": "Register",
+      "mode": "light",
+      "junction": "parallel",
+      "space": "pocket",
+      "direction": "right",
+      "passed": 18,
+      "total": 18,
+      "sample": {
+        "far": [
+          31,
+          49,
+          90
+        ],
+        "tabs": [
+          {
+            "center": [
+              31,
+              49,
+              90
+            ],
+            "edge": [
+              31,
+              49,
+              90
+            ],
+            "host": [
+              31,
+              49,
+              90
+            ],
+            "selected": false
+          },
+          {
+            "center": [
+              246,
+              233,
+              207
+            ],
+            "edge": [
+              189,
+              199,
+              211
+            ],
+            "host": [
+              31,
+              49,
+              90
+            ],
+            "selected": true
+          },
+          {
+            "center": [
+              31,
+              49,
+              90
+            ],
+            "edge": [
+              31,
+              49,
+              90
+            ],
+            "host": [
+              31,
+              49,
+              90
+            ],
+            "selected": false
+          }
+        ]
+      }
+    },
+    {
+      "world": "Register",
+      "mode": "dark",
+      "junction": "parallel",
+      "space": "pocket",
+      "direction": "right",
+      "passed": 18,
+      "total": 18,
+      "sample": {
+        "far": [
+          17,
+          29,
+          54
+        ],
+        "tabs": [
+          {
+            "center": [
+              17,
+              29,
+              54
+            ],
+            "edge": [
+              17,
+              29,
+              54
+            ],
+            "host": [
+              17,
+              29,
+              54
+            ],
+            "selected": false
+          },
+          {
+            "center": [
+              38,
+              49,
+              75
+            ],
+            "edge": [
+              124,
+              141,
+              164
+            ],
+            "host": [
+              17,
+              29,
+              54
+            ],
+            "selected": true
+          },
+          {
+            "center": [
+              17,
+              29,
+              54
+            ],
+            "edge": [
+              17,
+              29,
+              54
+            ],
+            "host": [
+              17,
+              29,
+              54
+            ],
+            "selected": false
+          }
+        ]
+      }
+    }
+  ],
+  "stress": {},
+  "errors": [],
+  "version": "162.0",
+  "negative": true,
+  "failedChecks": [],
+  "exitCode": 0,
+  "revision": "e4841fbca2f80d35349683b087d4d820e6e55217",
+  "captureRevision": "218f40853d8bb7c62089f23e71b5e5d310893cfe",
+  "note": "First run used incorrect assumed margin and exact pixel comparison at antialiased edge. Corrected harness checks intended inset relative to measured stack and compares palette samples with two-level channel tolerance. CSS unchanged."
+}

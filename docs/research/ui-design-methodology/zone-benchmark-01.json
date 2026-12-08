@@ -1,0 +1,133 @@
+{
+  "node": "v24.23.0",
+  "platform": "linux",
+  "arch": "x64",
+  "cases": 1260,
+  "renderCases": 7560,
+  "contrastChecks": 52920,
+  "invalidInputs": 6,
+  "negativeSeamTest": true,
+  "cacheLimit": 16,
+  "benchmarks": [
+    {
+      "count": 3,
+      "width": 720,
+      "direct": {
+        "ms": 48.924,
+        "iterations": 3000,
+        "checksum": 5496831
+      },
+      "cached": {
+        "ms": 0.568,
+        "iterations": 3000,
+        "checksum": 5496831
+      },
+      "fullDirect": {
+        "ms": 71.234,
+        "iterations": 3000,
+        "checksum": 43100334
+      },
+      "fullCached": {
+        "ms": 18.191,
+        "iterations": 3000,
+        "checksum": 43100334
+      },
+      "cold": {
+        "ms": 25.722,
+        "iterations": 1000,
+        "checksum": 1917563
+      },
+      "individual": {
+        "bytes": 2086,
+        "gzip": 669,
+        "elements": 17
+      },
+      "merged": {
+        "bytes": 2007,
+        "gzip": 655,
+        "elements": 14
+      }
+    },
+    {
+      "count": 12,
+      "width": 1440,
+      "direct": {
+        "ms": 126.427,
+        "iterations": 3000,
+        "checksum": 29417375
+      },
+      "cached": {
+        "ms": 0.357,
+        "iterations": 3000,
+        "checksum": 29417375
+      },
+      "fullDirect": {
+        "ms": 167.512,
+        "iterations": 3000,
+        "checksum": 111552750
+      },
+      "fullCached": {
+        "ms": 34.029,
+        "iterations": 3000,
+        "checksum": 111552750
+      },
+      "cold": {
+        "ms": 86.043,
+        "iterations": 1000,
+        "checksum": 10261875
+      },
+      "individual": {
+        "bytes": 5520,
+        "gzip": 1172,
+        "elements": 35
+      },
+      "merged": {
+        "bytes": 5191,
+        "gzip": 1120,
+        "elements": 23
+      }
+    },
+    {
+      "count": 48,
+      "width": 3840,
+      "direct": {
+        "ms": 493.864,
+        "iterations": 3000,
+        "checksum": 134681375
+      },
+      "cached": {
+        "ms": 0.244,
+        "iterations": 3000,
+        "checksum": 134681375
+      },
+      "fullDirect": {
+        "ms": 647.621,
+        "iterations": 3000,
+        "checksum": 405221250
+      },
+      "fullCached": {
+        "ms": 120.139,
+        "iterations": 3000,
+        "checksum": 405221250
+      },
+      "cold": {
+        "ms": 345.962,
+        "iterations": 1000,
+        "checksum": 46981875
+      },
+      "individual": {
+        "bytes": 20185,
+        "gzip": 3106,
+        "elements": 107
+      },
+      "merged": {
+        "bytes": 18848,
+        "gzip": 2916,
+        "elements": 59
+      }
+    }
+  ],
+  "note": "7 timed rounds per measurement; median, 500 warmup iterations; CPU construction/serialization only, not browser paint; outputs are same geometry but raster equivalence must be tested separately.",
+  "revision": "73162da5992dec22d26a4e02842899188680dd08",
+  "exitCode": 0
+}

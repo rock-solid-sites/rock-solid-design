@@ -1,0 +1,53 @@
+{
+  "node": "v24.23.0",
+  "equivalent": 2485,
+  "iterationsPerRound": 1000,
+  "rounds": 7,
+  "baselineRevision": "511f5b6c8deeebadf58fe5167fc4377707900b5c",
+  "lazyRevision": "917943139667374cace0decc64734f1600be263e",
+  "results": [
+    {
+      "count": 3,
+      "states": 1,
+      "eagerMs": 25.956,
+      "lazyMs": 16.512,
+      "speedup": 1.57
+    },
+    {
+      "count": 3,
+      "states": 3,
+      "eagerMs": 28.058,
+      "lazyMs": 29.33,
+      "speedup": 0.96
+    },
+    {
+      "count": 12,
+      "states": 1,
+      "eagerMs": 77.344,
+      "lazyMs": 38.867,
+      "speedup": 1.99
+    },
+    {
+      "count": 12,
+      "states": 4,
+      "eagerMs": 87.351,
+      "lazyMs": 59.805,
+      "speedup": 1.46
+    },
+    {
+      "count": 48,
+      "states": 1,
+      "eagerMs": 320.039,
+      "lazyMs": 153.45,
+      "speedup": 2.09
+    },
+    {
+      "count": 48,
+      "states": 4,
+      "eagerMs": 347.593,
+      "lazyMs": 207.39,
+      "speedup": 1.68
+    }
+  ],
+  "scope": "Median elapsed JS construction time, cold compiler plus requested frames. Same execution on temporary Linux VPS; no browser paint timing. Baseline/lazy results checked by deep equality."
+}

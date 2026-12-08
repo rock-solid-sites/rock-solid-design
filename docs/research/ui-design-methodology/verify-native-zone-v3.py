@@ -12,9 +12,9 @@ def req(port,method,path,body=None):
 def main(firefox,driver,adapter):
     adapter=str(pathlib.Path(adapter).resolve())
     items=json.loads(subprocess.check_output(["node","--input-type=module","-e",r"""
-import {pathToFileURL} from 'node:url';
+import {pathToFileURL} from 'node:url';import {palettes} from './zone-engine.mjs';
 const {nativeZoneV3,nativeZoneManifest}=await import(pathToFileURL(process.argv[1]));
-const out=[];for(const [world,junction,space,direction] of [['Index','flare','distributed','right'],['Index','flare','pocket','right'],['Register','slope','distributed','right'],['Register','parallel','distributed','right'],['Register','parallel','distributed','left'],['Register','parallel','pocket','right']])for(const mode of ['light','dark'])out.push({world,junction,space,direction,mode,css:nativeZoneV3({world,junction,space,direction,mode}),manifest:nativeZoneManifest(world)});console.log(JSON.stringify(out));
+const out=[];for(const [world,junction,space,direction] of [['Index','flare','distributed','right'],['Index','flare','pocket','right'],['Register','slope','distributed','right'],['Register','parallel','distributed','right'],['Register','parallel','distributed','left'],['Register','parallel','pocket','right']])for(const mode of ['light','dark'])out.push({world,junction,space,direction,mode,palette:palettes[world][mode],css:nativeZoneV3({world,junction,space,direction,mode}),manifest:nativeZoneManifest(world)});console.log(JSON.stringify(out));
 """,adapter],text=True))
     with tempfile.TemporaryDirectory(prefix="native-zone-") as tmp:
         root=pathlib.Path(tmp)
@@ -74,13 +74,16 @@ return {tabs:a,far:px(810,38)};
                         pocket=item["space"]=="pocket"
                         active=after["tabs"][index]
                         gap=all((t["stackImage"]!="none")== (pocket and t["selected"]) for t in after["tabs"])
-                        insets=abs(active["background"][2]-(before["tabs"][index]["background"][2]-(10 if pocket else 0)))<=1
-                        # Normal native margin-inline is 2px; replacing it with 7px reduces width by 10.
+                        insets=abs(active["background"][2]-(active["stack"][2]-14 if pocket else before["tabs"][index]["background"][2]))<=1
+                        # The selected paint envelope is inset 7px on each side of its actual stack.
                         parallel=item["junction"]!="parallel" or len(set(t["clip"] for t in after["tabs"]))==1 and after["tabs"][0]["clip"].startswith("polygon(")
-                        pixelCheck=not pocket or all(t["edge"]!=t["host"] if t["selected"] else t["center"]==t["host"] for t in p["tabs"])
+                        rgb=lambda h:[int(h[k:k+2],16) for k in (1,3,5)]
+                        near=lambda a,b:max(abs(x-y) for x,y in zip(a,b))<=2
+                        colors=item["palette"]
+                        pixelCheck=not pocket or (near(p["far"],rgb(colors["upper"])) and all(near(t["edge"],rgb(colors["zone"])) and near(t["center"],rgb(colors["lower"])) if t["selected"] else near(t["center"],rgb(colors["upper"])) and near(t["edge"],rgb(colors["upper"])) for t in p["tabs"]))
                         checks.append({"bounds":bounds,"anchors":anchors,"pocketMoves":gap,"paintWidth":insets,"parallel":parallel,"pixelPocket":pixelCheck})
                         samples.append(p)
-                        if index==1 and item["mode"]=="light":
+                        if os.environ.get("ZONE_CAPTURE","1")=="1" and index==1 and item["mode"]=="light":
                             key="-".join(item[k] for k in ["world","junction","space","direction"])
                             result["captures"][key]=js(capture)
                     finally:js(sheet,[item["css"],False])

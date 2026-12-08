@@ -1,0 +1,1002 @@
+{
+  "nova": {
+    "captures": [
+      "nova-light.png",
+      "nova-dark.png",
+      "nova-compact.png",
+      "nova-menu.png",
+      "nova-sidebar.png"
+    ],
+    "errors": [],
+    "measurements": {
+      "light": {
+        "background": [
+          229,
+          6,
+          221,
+          32
+        ],
+        "bookmarks": [
+          0,
+          85,
+          1280,
+          31
+        ],
+        "browser": [
+          0,
+          116,
+          1280,
+          684
+        ],
+        "clip": "none",
+        "dark": false,
+        "density": 0,
+        "menu": "closed",
+        "nav": [
+          0,
+          44,
+          1280,
+          41
+        ],
+        "sidebar": false,
+        "tab": [
+          227,
+          0,
+          225,
+          44
+        ],
+        "tabColor": "color(srgb 0.95 0.95 0.95)",
+        "toolbarColor": "color(srgb 0.95 0.95 0.95)",
+        "window": [
+          1280,
+          800
+        ]
+      },
+      "dark": {
+        "background": [
+          229,
+          6,
+          221,
+          32
+        ],
+        "bookmarks": [
+          0,
+          85,
+          1280,
+          31
+        ],
+        "browser": [
+          0,
+          116,
+          1280,
+          684
+        ],
+        "clip": "none",
+        "dark": true,
+        "density": 0,
+        "menu": "closed",
+        "nav": [
+          0,
+          44,
+          1280,
+          41
+        ],
+        "sidebar": false,
+        "tab": [
+          227,
+          0,
+          225,
+          44
+        ],
+        "tabColor": "color(srgb 0.266667 0.263333 0.293333)",
+        "toolbarColor": "color(srgb 0.266667 0.263333 0.293333)",
+        "window": [
+          1280,
+          800
+        ]
+      },
+      "compact": {
+        "background": [
+          229,
+          4,
+          221,
+          28
+        ],
+        "bookmarks": [
+          0,
+          73,
+          1280,
+          25
+        ],
+        "browser": [
+          0,
+          98,
+          1280,
+          702
+        ],
+        "clip": "none",
+        "dark": false,
+        "density": 1,
+        "menu": "closed",
+        "nav": [
+          0,
+          36,
+          1280,
+          37
+        ],
+        "sidebar": false,
+        "tab": [
+          227,
+          0,
+          225,
+          36
+        ],
+        "tabColor": "color(srgb 0.95 0.95 0.95)",
+        "toolbarColor": "color(srgb 0.95 0.95 0.95)",
+        "window": [
+          1280,
+          800
+        ]
+      },
+      "menu": {
+        "background": [
+          229,
+          6,
+          221,
+          32
+        ],
+        "bookmarks": [
+          0,
+          85,
+          1280,
+          31
+        ],
+        "browser": [
+          0,
+          116,
+          1280,
+          684
+        ],
+        "clip": "none",
+        "dark": false,
+        "density": 0,
+        "menu": "open",
+        "nav": [
+          0,
+          44,
+          1280,
+          41
+        ],
+        "sidebar": false,
+        "tab": [
+          227,
+          0,
+          225,
+          44
+        ],
+        "tabColor": "color(srgb 0.95 0.95 0.95)",
+        "toolbarColor": "color(srgb 0.95 0.95 0.95)",
+        "window": [
+          1280,
+          800
+        ]
+      },
+      "sidebar": {
+        "background": [
+          229,
+          6,
+          221,
+          32
+        ],
+        "bookmarks": [
+          0,
+          85,
+          1280,
+          31
+        ],
+        "browser": [
+          0,
+          116,
+          1280,
+          684
+        ],
+        "clip": "none",
+        "dark": false,
+        "density": 0,
+        "menu": "closed",
+        "nav": [
+          0,
+          44,
+          1280,
+          41
+        ],
+        "sidebar": true,
+        "tab": [
+          227,
+          0,
+          225,
+          44
+        ],
+        "tabColor": "color(srgb 0.95 0.95 0.95)",
+        "toolbarColor": "color(srgb 0.95 0.95 0.95)",
+        "window": [
+          1280,
+          800
+        ]
+      }
+    },
+    "version": "162.0",
+    "tabs": [
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzRlNzE2YSIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5SPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=6&width=16&height=16&stretch=true",
+        "label": "Research notes"
+      },
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzYzNTY5ZCIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5DPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=7&width=16&height=16&stretch=true",
+        "label": "CSS reference"
+      },
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2EwNWQzNSIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5QPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=8&width=16&height=16&stretch=true",
+        "label": "Project issues"
+      },
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzNlNjU5NyIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5MPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=9&width=16&height=16&stretch=true",
+        "label": "Reading list"
+      },
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzkzNjY3NCIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5BPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=6&width=16&height=16&stretch=true",
+        "label": "Archive"
+      }
+    ]
+  },
+  "wavefox": {
+    "captures": [
+      "wavefox-light.png",
+      "wavefox-dark.png",
+      "wavefox-compact.png",
+      "wavefox-menu.png",
+      "wavefox-sidebar.png"
+    ],
+    "errors": [],
+    "measurements": {
+      "light": {
+        "background": [
+          227,
+          0,
+          257,
+          32
+        ],
+        "bookmarks": [
+          0,
+          72,
+          1280,
+          31
+        ],
+        "browser": [
+          0,
+          103,
+          1280,
+          697
+        ],
+        "clip": "shape(from 0px 32px, line by 0px 0px, curve by 16px -16px with 14px 0px / -2px 10px from end, smooth by 16px -16px with -14px 0px from end, hline to calc(100% - 32px), curve by 16px 16px with 14px 0px / -2px -10px from end, smooth by 16px 16px with -14px 0px from end, line by 0px 0px, close)",
+        "dark": false,
+        "density": 0,
+        "menu": "closed",
+        "nav": [
+          0,
+          32,
+          1280,
+          40
+        ],
+        "sidebar": false,
+        "tab": [
+          243,
+          0,
+          225,
+          32
+        ],
+        "tabColor": "color(srgb 0.95 0.95 0.95)",
+        "toolbarColor": "color(srgb 0.95 0.95 0.95)",
+        "window": [
+          1280,
+          800
+        ]
+      },
+      "dark": {
+        "background": [
+          227,
+          0,
+          257,
+          32
+        ],
+        "bookmarks": [
+          0,
+          72,
+          1280,
+          31
+        ],
+        "browser": [
+          0,
+          103,
+          1280,
+          697
+        ],
+        "clip": "shape(from 0px 32px, line by 0px 0px, curve by 16px -16px with 14px 0px / -2px 10px from end, smooth by 16px -16px with -14px 0px from end, hline to calc(100% - 32px), curve by 16px 16px with 14px 0px / -2px -10px from end, smooth by 16px 16px with -14px 0px from end, line by 0px 0px, close)",
+        "dark": true,
+        "density": 0,
+        "menu": "closed",
+        "nav": [
+          0,
+          32,
+          1280,
+          40
+        ],
+        "sidebar": false,
+        "tab": [
+          243,
+          0,
+          225,
+          32
+        ],
+        "tabColor": "color(srgb 0.266667 0.263333 0.293333)",
+        "toolbarColor": "color(srgb 0.266667 0.263333 0.293333)",
+        "window": [
+          1280,
+          800
+        ]
+      },
+      "compact": {
+        "background": [
+          227,
+          0,
+          253,
+          28
+        ],
+        "bookmarks": [
+          0,
+          64,
+          1280,
+          25
+        ],
+        "browser": [
+          0,
+          89,
+          1280,
+          711
+        ],
+        "clip": "shape(from 0px 28px, line by 0px 0px, curve by 14px -14px with 13px 0px / -1px 8px from end, smooth by 14px -14px with -13px 0px from end, hline to calc(100% - 28px), curve by 14px 14px with 13px 0px / -1px -8px from end, smooth by 14px 14px with -13px 0px from end, line by 0px 0px, close)",
+        "dark": false,
+        "density": 1,
+        "menu": "closed",
+        "nav": [
+          0,
+          28,
+          1280,
+          36
+        ],
+        "sidebar": false,
+        "tab": [
+          241,
+          0,
+          225,
+          28
+        ],
+        "tabColor": "color(srgb 0.95 0.95 0.95)",
+        "toolbarColor": "color(srgb 0.95 0.95 0.95)",
+        "window": [
+          1280,
+          800
+        ]
+      },
+      "menu": {
+        "background": [
+          227,
+          0,
+          257,
+          32
+        ],
+        "bookmarks": [
+          0,
+          72,
+          1280,
+          31
+        ],
+        "browser": [
+          0,
+          103,
+          1280,
+          697
+        ],
+        "clip": "shape(from 0px 32px, line by 0px 0px, curve by 16px -16px with 14px 0px / -2px 10px from end, smooth by 16px -16px with -14px 0px from end, hline to calc(100% - 32px), curve by 16px 16px with 14px 0px / -2px -10px from end, smooth by 16px 16px with -14px 0px from end, line by 0px 0px, close)",
+        "dark": false,
+        "density": 0,
+        "menu": "open",
+        "nav": [
+          0,
+          32,
+          1280,
+          40
+        ],
+        "sidebar": false,
+        "tab": [
+          243,
+          0,
+          225,
+          32
+        ],
+        "tabColor": "color(srgb 0.95 0.95 0.95)",
+        "toolbarColor": "color(srgb 0.95 0.95 0.95)",
+        "window": [
+          1280,
+          800
+        ]
+      },
+      "sidebar": {
+        "background": [
+          227,
+          0,
+          257,
+          32
+        ],
+        "bookmarks": [
+          0,
+          72,
+          1280,
+          31
+        ],
+        "browser": [
+          0,
+          103,
+          1280,
+          697
+        ],
+        "clip": "shape(from 0px 32px, line by 0px 0px, curve by 16px -16px with 14px 0px / -2px 10px from end, smooth by 16px -16px with -14px 0px from end, hline to calc(100% - 32px), curve by 16px 16px with 14px 0px / -2px -10px from end, smooth by 16px 16px with -14px 0px from end, line by 0px 0px, close)",
+        "dark": false,
+        "density": 0,
+        "menu": "closed",
+        "nav": [
+          0,
+          32,
+          1280,
+          40
+        ],
+        "sidebar": true,
+        "tab": [
+          243,
+          0,
+          225,
+          32
+        ],
+        "tabColor": "color(srgb 0.95 0.95 0.95)",
+        "toolbarColor": "color(srgb 0.95 0.95 0.95)",
+        "window": [
+          1280,
+          800
+        ]
+      }
+    },
+    "version": "162.0",
+    "tabs": [
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzRlNzE2YSIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5SPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=6&width=16&height=16&stretch=true",
+        "label": "Research notes"
+      },
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzYzNTY5ZCIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5DPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=7&width=16&height=16&stretch=true",
+        "label": "CSS reference"
+      },
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2EwNWQzNSIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5QPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=8&width=16&height=16&stretch=true",
+        "label": "Project issues"
+      },
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzNlNjU5NyIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5MPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=9&width=16&height=16&stretch=true",
+        "label": "Reading list"
+      },
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzkzNjY3NCIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5BPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=6&width=16&height=16&stretch=true",
+        "label": "Archive"
+      }
+    ]
+  },
+  "anti-nova": {
+    "captures": [
+      "anti-nova-light.png",
+      "anti-nova-dark.png",
+      "anti-nova-compact.png",
+      "anti-nova-menu.png",
+      "anti-nova-sidebar.png"
+    ],
+    "errors": [],
+    "measurements": {
+      "light": {
+        "background": [
+          229,
+          4,
+          221,
+          36
+        ],
+        "bookmarks": [
+          0,
+          85,
+          1280,
+          31
+        ],
+        "browser": [
+          0,
+          117,
+          1280,
+          683
+        ],
+        "clip": "none",
+        "dark": false,
+        "density": 0,
+        "menu": "closed",
+        "nav": [
+          0,
+          44,
+          1280,
+          41
+        ],
+        "sidebar": false,
+        "tab": [
+          227,
+          0,
+          225,
+          44
+        ],
+        "tabColor": "color(srgb 0.95 0.95 0.95)",
+        "toolbarColor": "color(srgb 0.95 0.95 0.95)",
+        "window": [
+          1280,
+          800
+        ]
+      },
+      "dark": {
+        "background": [
+          229,
+          4,
+          221,
+          36
+        ],
+        "bookmarks": [
+          0,
+          85,
+          1280,
+          31
+        ],
+        "browser": [
+          0,
+          117,
+          1280,
+          683
+        ],
+        "clip": "none",
+        "dark": true,
+        "density": 0,
+        "menu": "closed",
+        "nav": [
+          0,
+          44,
+          1280,
+          41
+        ],
+        "sidebar": false,
+        "tab": [
+          227,
+          0,
+          225,
+          44
+        ],
+        "tabColor": "color(srgb 0.266667 0.263333 0.293333)",
+        "toolbarColor": "color(srgb 0.266667 0.263333 0.293333)",
+        "window": [
+          1280,
+          800
+        ]
+      },
+      "compact": {
+        "background": [
+          229,
+          4,
+          221,
+          29
+        ],
+        "bookmarks": [
+          0,
+          72,
+          1280,
+          25
+        ],
+        "browser": [
+          0,
+          98,
+          1280,
+          702
+        ],
+        "clip": "none",
+        "dark": false,
+        "density": 1,
+        "menu": "closed",
+        "nav": [
+          0,
+          37,
+          1280,
+          35
+        ],
+        "sidebar": false,
+        "tab": [
+          227,
+          0,
+          225,
+          37
+        ],
+        "tabColor": "color(srgb 0.95 0.95 0.95)",
+        "toolbarColor": "color(srgb 0.95 0.95 0.95)",
+        "window": [
+          1280,
+          800
+        ]
+      },
+      "menu": {
+        "background": [
+          229,
+          4,
+          221,
+          36
+        ],
+        "bookmarks": [
+          0,
+          85,
+          1280,
+          31
+        ],
+        "browser": [
+          0,
+          117,
+          1280,
+          683
+        ],
+        "clip": "none",
+        "dark": false,
+        "density": 0,
+        "menu": "open",
+        "nav": [
+          0,
+          44,
+          1280,
+          41
+        ],
+        "sidebar": false,
+        "tab": [
+          227,
+          0,
+          225,
+          44
+        ],
+        "tabColor": "color(srgb 0.95 0.95 0.95)",
+        "toolbarColor": "color(srgb 0.95 0.95 0.95)",
+        "window": [
+          1280,
+          800
+        ]
+      },
+      "sidebar": {
+        "background": [
+          229,
+          4,
+          221,
+          36
+        ],
+        "bookmarks": [
+          0,
+          85,
+          1280,
+          31
+        ],
+        "browser": [
+          0,
+          117,
+          1280,
+          683
+        ],
+        "clip": "none",
+        "dark": false,
+        "density": 0,
+        "menu": "closed",
+        "nav": [
+          0,
+          44,
+          1280,
+          41
+        ],
+        "sidebar": true,
+        "tab": [
+          227,
+          0,
+          225,
+          44
+        ],
+        "tabColor": "color(srgb 0.95 0.95 0.95)",
+        "toolbarColor": "color(srgb 0.95 0.95 0.95)",
+        "window": [
+          1280,
+          800
+        ]
+      }
+    },
+    "version": "162.0",
+    "tabs": [
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzRlNzE2YSIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5SPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=6&width=16&height=16&stretch=true",
+        "label": "Research notes"
+      },
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzYzNTY5ZCIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5DPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=7&width=16&height=16&stretch=true",
+        "label": "CSS reference"
+      },
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2EwNWQzNSIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5QPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=8&width=16&height=16&stretch=true",
+        "label": "Project issues"
+      },
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzNlNjU5NyIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5MPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=9&width=16&height=16&stretch=true",
+        "label": "Reading list"
+      },
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzkzNjY3NCIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5BPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=6&width=16&height=16&stretch=true",
+        "label": "Archive"
+      }
+    ]
+  },
+  "custom": {
+    "captures": [
+      "custom-light.png",
+      "custom-dark.png",
+      "custom-compact.png",
+      "custom-menu.png",
+      "custom-sidebar.png"
+    ],
+    "errors": [],
+    "measurements": {
+      "light": {
+        "background": [
+          237,
+          55,
+          221,
+          32
+        ],
+        "bookmarks": [
+          8,
+          93,
+          1264,
+          31
+        ],
+        "browser": [
+          8,
+          132,
+          1264,
+          660
+        ],
+        "clip": "none",
+        "dark": false,
+        "density": 0,
+        "menu": "closed",
+        "nav": [
+          8,
+          8,
+          1264,
+          41
+        ],
+        "sidebar": false,
+        "tab": [
+          235,
+          49,
+          225,
+          44
+        ],
+        "tabColor": "color(srgb 0.95 0.95 0.95)",
+        "toolbarColor": "color(srgb 0.95 0.95 0.95)",
+        "window": [
+          1280,
+          800
+        ]
+      },
+      "dark": {
+        "background": [
+          237,
+          55,
+          221,
+          32
+        ],
+        "bookmarks": [
+          8,
+          93,
+          1264,
+          31
+        ],
+        "browser": [
+          8,
+          132,
+          1264,
+          660
+        ],
+        "clip": "none",
+        "dark": true,
+        "density": 0,
+        "menu": "closed",
+        "nav": [
+          8,
+          8,
+          1264,
+          41
+        ],
+        "sidebar": false,
+        "tab": [
+          235,
+          49,
+          225,
+          44
+        ],
+        "tabColor": "color(srgb 0.266667 0.263333 0.293333)",
+        "toolbarColor": "color(srgb 0.266667 0.263333 0.293333)",
+        "window": [
+          1280,
+          800
+        ]
+      },
+      "compact": {
+        "background": [
+          237,
+          49,
+          221,
+          28
+        ],
+        "bookmarks": [
+          8,
+          81,
+          1264,
+          25
+        ],
+        "browser": [
+          8,
+          114,
+          1264,
+          678
+        ],
+        "clip": "none",
+        "dark": false,
+        "density": 1,
+        "menu": "closed",
+        "nav": [
+          8,
+          8,
+          1264,
+          37
+        ],
+        "sidebar": false,
+        "tab": [
+          235,
+          45,
+          225,
+          36
+        ],
+        "tabColor": "color(srgb 0.95 0.95 0.95)",
+        "toolbarColor": "color(srgb 0.95 0.95 0.95)",
+        "window": [
+          1280,
+          800
+        ]
+      },
+      "menu": {
+        "background": [
+          237,
+          55,
+          221,
+          32
+        ],
+        "bookmarks": [
+          8,
+          93,
+          1264,
+          31
+        ],
+        "browser": [
+          8,
+          132,
+          1264,
+          660
+        ],
+        "clip": "none",
+        "dark": false,
+        "density": 0,
+        "menu": "open",
+        "nav": [
+          8,
+          8,
+          1264,
+          41
+        ],
+        "sidebar": false,
+        "tab": [
+          235,
+          49,
+          225,
+          44
+        ],
+        "tabColor": "color(srgb 0.95 0.95 0.95)",
+        "toolbarColor": "color(srgb 0.95 0.95 0.95)",
+        "window": [
+          1280,
+          800
+        ]
+      },
+      "sidebar": {
+        "background": [
+          237,
+          55,
+          221,
+          32
+        ],
+        "bookmarks": [
+          8,
+          93,
+          1264,
+          31
+        ],
+        "browser": [
+          8,
+          132,
+          1264,
+          660
+        ],
+        "clip": "none",
+        "dark": false,
+        "density": 0,
+        "menu": "closed",
+        "nav": [
+          8,
+          8,
+          1264,
+          41
+        ],
+        "sidebar": true,
+        "tab": [
+          235,
+          49,
+          225,
+          44
+        ],
+        "tabColor": "color(srgb 0.95 0.95 0.95)",
+        "toolbarColor": "color(srgb 0.95 0.95 0.95)",
+        "window": [
+          1280,
+          800
+        ]
+      }
+    },
+    "version": "162.0",
+    "tabs": [
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzRlNzE2YSIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5SPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=6&width=16&height=16&stretch=true",
+        "label": "Research notes"
+      },
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzYzNTY5ZCIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5DPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=7&width=16&height=16&stretch=true",
+        "label": "CSS reference"
+      },
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2EwNWQzNSIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5QPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=8&width=16&height=16&stretch=true",
+        "label": "Project issues"
+      },
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzNlNjU5NyIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5MPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=9&width=16&height=16&stretch=true",
+        "label": "Reading list"
+      },
+      {
+        "image": "moz-remote-image://?url=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI%2BPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzkzNjY3NCIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5BPC90ZXh0Pjwvc3ZnPg%3D%3D&colorScheme=light&contentParentId=6&width=16&height=16&stretch=true",
+        "label": "Archive"
+      }
+    ]
+  }
+}

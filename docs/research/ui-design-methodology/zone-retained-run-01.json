@@ -1,0 +1,282 @@
+{
+  "fixture": {
+    "500": {
+      "cases": 210,
+      "failures": [],
+      "stablePalette": true,
+      "stableSelection": true,
+      "switchBackWorks": true,
+      "viewport": [
+        500,
+        754
+      ]
+    },
+    "1280": {
+      "cases": 210,
+      "failures": [],
+      "stablePalette": true,
+      "stableSelection": true,
+      "switchBackWorks": true,
+      "viewport": [
+        1280,
+        814
+      ]
+    }
+  },
+  "errors": [],
+  "version": "161.0",
+  "raster": {
+    "maxFraction": 0,
+    "maxMean": 0,
+    "negativeControlFraction": 0.14233716475095787,
+    "samples": 105,
+    "worst": null
+  },
+  "benchmark": {
+    "note": "Synchronous main-thread update cost, with optional forced SVG geometry and style reads; neither mode establishes paint/composite latency. Alternating timed order; 1 warmup round, 5 measured rounds.",
+    "results": [
+      {
+        "count": 3,
+        "flush": false,
+        "iterations": 150,
+        "replaceMs": 23,
+        "replaceMutations": {
+          "added": 150,
+          "attributes": 0,
+          "removed": 150
+        },
+        "retainedMs": 8,
+        "retainedMutations": {
+          "added": 0,
+          "attributes": 2250,
+          "removed": 0
+        },
+        "rounds": 5,
+        "speedup": 2.875,
+        "workload": "palette"
+      },
+      {
+        "count": 3,
+        "flush": true,
+        "iterations": 150,
+        "replaceMs": 90,
+        "replaceMutations": {
+          "added": 150,
+          "attributes": 0,
+          "removed": 150
+        },
+        "retainedMs": 23,
+        "retainedMutations": {
+          "added": 0,
+          "attributes": 2250,
+          "removed": 0
+        },
+        "rounds": 5,
+        "speedup": 3.9130434782608696,
+        "workload": "palette"
+      },
+      {
+        "count": 3,
+        "flush": false,
+        "iterations": 150,
+        "replaceMs": 20,
+        "replaceMutations": {
+          "added": 150,
+          "attributes": 0,
+          "removed": 150
+        },
+        "retainedMs": 4,
+        "retainedMutations": {
+          "added": 0,
+          "attributes": 1650,
+          "removed": 0
+        },
+        "rounds": 5,
+        "speedup": 5,
+        "workload": "selection"
+      },
+      {
+        "count": 3,
+        "flush": true,
+        "iterations": 150,
+        "replaceMs": 64,
+        "replaceMutations": {
+          "added": 150,
+          "attributes": 0,
+          "removed": 150
+        },
+        "retainedMs": 31,
+        "retainedMutations": {
+          "added": 0,
+          "attributes": 1650,
+          "removed": 0
+        },
+        "rounds": 5,
+        "speedup": 2.064516129032258,
+        "workload": "selection"
+      },
+      {
+        "count": 12,
+        "flush": false,
+        "iterations": 150,
+        "replaceMs": 41,
+        "replaceMutations": {
+          "added": 150,
+          "attributes": 0,
+          "removed": 150
+        },
+        "retainedMs": 6,
+        "retainedMutations": {
+          "added": 0,
+          "attributes": 2250,
+          "removed": 0
+        },
+        "rounds": 5,
+        "speedup": 6.833333333333333,
+        "workload": "palette"
+      },
+      {
+        "count": 12,
+        "flush": true,
+        "iterations": 150,
+        "replaceMs": 158,
+        "replaceMutations": {
+          "added": 150,
+          "attributes": 0,
+          "removed": 150
+        },
+        "retainedMs": 34,
+        "retainedMutations": {
+          "added": 0,
+          "attributes": 2250,
+          "removed": 0
+        },
+        "rounds": 5,
+        "speedup": 4.647058823529412,
+        "workload": "palette"
+      },
+      {
+        "count": 12,
+        "flush": false,
+        "iterations": 150,
+        "replaceMs": 54,
+        "replaceMutations": {
+          "added": 150,
+          "attributes": 0,
+          "removed": 150
+        },
+        "retainedMs": 8,
+        "retainedMutations": {
+          "added": 0,
+          "attributes": 1650,
+          "removed": 0
+        },
+        "rounds": 5,
+        "speedup": 6.75,
+        "workload": "selection"
+      },
+      {
+        "count": 12,
+        "flush": true,
+        "iterations": 150,
+        "replaceMs": 147,
+        "replaceMutations": {
+          "added": 150,
+          "attributes": 0,
+          "removed": 150
+        },
+        "retainedMs": 36,
+        "retainedMutations": {
+          "added": 0,
+          "attributes": 1650,
+          "removed": 0
+        },
+        "rounds": 5,
+        "speedup": 4.083333333333333,
+        "workload": "selection"
+      },
+      {
+        "count": 48,
+        "flush": false,
+        "iterations": 150,
+        "replaceMs": 112,
+        "replaceMutations": {
+          "added": 150,
+          "attributes": 0,
+          "removed": 150
+        },
+        "retainedMs": 5,
+        "retainedMutations": {
+          "added": 0,
+          "attributes": 2250,
+          "removed": 0
+        },
+        "rounds": 5,
+        "speedup": 22.4,
+        "workload": "palette"
+      },
+      {
+        "count": 48,
+        "flush": true,
+        "iterations": 150,
+        "replaceMs": 539,
+        "replaceMutations": {
+          "added": 150,
+          "attributes": 0,
+          "removed": 150
+        },
+        "retainedMs": 93,
+        "retainedMutations": {
+          "added": 0,
+          "attributes": 2250,
+          "removed": 0
+        },
+        "rounds": 5,
+        "speedup": 5.795698924731183,
+        "workload": "palette"
+      },
+      {
+        "count": 48,
+        "flush": false,
+        "iterations": 150,
+        "replaceMs": 173,
+        "replaceMutations": {
+          "added": 150,
+          "attributes": 0,
+          "removed": 150
+        },
+        "retainedMs": 36,
+        "retainedMutations": {
+          "added": 0,
+          "attributes": 1650,
+          "removed": 0
+        },
+        "rounds": 5,
+        "speedup": 4.805555555555555,
+        "workload": "selection"
+      },
+      {
+        "count": 48,
+        "flush": true,
+        "iterations": 150,
+        "replaceMs": 452,
+        "replaceMutations": {
+          "added": 150,
+          "attributes": 0,
+          "removed": 150
+        },
+        "retainedMs": 67,
+        "retainedMutations": {
+          "added": 0,
+          "attributes": 1650,
+          "removed": 0
+        },
+        "rounds": 5,
+        "speedup": 6.746268656716418,
+        "workload": "selection"
+      }
+    ]
+  },
+  "exitCode": 0,
+  "revision": "11a318917cf2b5efa036e278c50d5e5ee300b8f1"
+}

@@ -1,0 +1,89 @@
+{
+  "version": "162.0",
+  "revision": "9ff5e140584e3c8921dc2ccb2402deb7356be177",
+  "modes": {
+    "light": {
+      "dark": false,
+      "host": "rgb(244, 234, 213)",
+      "tabs": [
+        {
+          "bottom": false,
+          "fill": "rgb(48, 35, 30)",
+          "selected": false,
+          "top": true
+        },
+        {
+          "bottom": true,
+          "fill": "rgb(244, 234, 213)",
+          "selected": true,
+          "top": false
+        },
+        {
+          "bottom": false,
+          "fill": "rgb(48, 35, 30)",
+          "selected": false,
+          "top": true
+        }
+      ],
+      "anchorsCorrect": true,
+      "fillCorrect": true
+    },
+    "dark": {
+      "dark": true,
+      "host": "rgb(89, 67, 57)",
+      "tabs": [
+        {
+          "bottom": false,
+          "fill": "rgb(43, 33, 32)",
+          "selected": false,
+          "top": true
+        },
+        {
+          "bottom": true,
+          "fill": "rgb(89, 67, 57)",
+          "selected": true,
+          "top": false
+        },
+        {
+          "bottom": false,
+          "fill": "rgb(43, 33, 32)",
+          "selected": false,
+          "top": true
+        }
+      ],
+      "anchorsCorrect": true,
+      "fillCorrect": true
+    }
+  },
+  "selection": {
+    "dark": true,
+    "host": "rgb(89, 67, 57)",
+    "tabs": [
+      {
+        "bottom": true,
+        "fill": "rgb(89, 67, 57)",
+        "selected": true,
+        "top": false
+      },
+      {
+        "bottom": false,
+        "fill": "rgb(43, 33, 32)",
+        "selected": false,
+        "top": true
+      },
+      {
+        "bottom": false,
+        "fill": "rgb(43, 33, 32)",
+        "selected": false,
+        "top": true
+      }
+    ]
+  },
+  "selectionCorrect": true,
+  "errors": [],
+  "exitCode": 0,
+  "captureLength": 19520,
+  "captureSHA256": "b5d4310340f2c51bebc438e6e1fef184a5886a19044a58a32bf2b3c20980ff51",
+  "screenshotArchived": false,
+  "note": "Reconstructed from successful compact execution output. PNG captured, but binary commit failed because the connector did not expose the base tree SHA as expected; temporary file removed. No screenshot linked."
+}

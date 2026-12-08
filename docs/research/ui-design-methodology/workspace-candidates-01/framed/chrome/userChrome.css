@@ -29,6 +29,7 @@
   --arrowpanel-border-color: var(--ws-line) !important;
   --arrowpanel-border-radius: 10px !important;
   --panel-separator-color: var(--ws-line) !important;
+  --panel-item-hover-bgcolor: var(--ws-hover) !important;
   --lwt-sidebar-background-color: var(--ws-surface) !important;
   --lwt-sidebar-text-color: var(--ws-ink) !important;
   --lwt-sidebar-border-color: var(--ws-line) !important;
@@ -63,8 +64,10 @@
   background: var(--ws-frame) !important;
   color: var(--ws-ink) !important;
 }
-:root:not([privatebrowsingmode]) #urlbar-background {
-  border-radius: 10px !important;
+/* Nova's field is a different node; retain its native security/automation treatment. */
+:root:not([privatebrowsingmode]) {
+  --toolbarbutton-border-radius: 6px !important;
+  --toolbar-field-border-radius: 10px !important;
 }
 :root:not([privatebrowsingmode]) .toolbarbutton-1 > :is(.toolbarbutton-icon,.toolbarbutton-badge-stack) {
   border-radius: 6px !important;
@@ -75,6 +78,11 @@
 }
 :root:not([privatebrowsingmode]) #sidebar-splitter {
   border-color: var(--ws-line) !important;
+}
+/* Accent the page-to-chrome boundary without applying the old geometry palette. */
+:root:not([privatebrowsingmode]) #appMenu-popup panelview {
+  color: var(--ws-ink) !important;
+  background-color: var(--ws-surface) !important;
 }
 /* Keep the selection geometry on the painted background, never the input target. */
 @media not -moz-pref("sidebar.verticalTabs") {
@@ -105,7 +113,7 @@
   padding: 5px 6px 6px !important;
   gap: 0 !important;
 }
-:root:not([privatebrowsingmode]) #appcontent {
+:root:not([privatebrowsingmode]) .browserContainer {
   border: 1px solid var(--ws-line) !important;
   border-radius: 9px !important;
   overflow: clip !important;

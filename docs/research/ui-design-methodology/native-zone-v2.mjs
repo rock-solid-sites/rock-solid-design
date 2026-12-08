@@ -33,7 +33,7 @@ export function nativeZoneV2({world="Index",topology="opposing",junction=default
    return sel+" .tab-background { margin-block: "+(up?"0px 12px":"12px 0px")+" !important; background: "+bg+" !important; border-radius: "+(junction==="rounded"?corners:"0")+" !important; clip-path: "+geom+" !important; "+borderMark+" }\n"+
     sel+" .tab-content { color: "+ink+" !important; }\n"+
     sel+":hover .tab-background { background-color: color-mix(in srgb, "+bg+" 88%, "+ink+") !important; }\n"+
-    sel+":focus-visible .tab-content { outline: 2px solid "+accent+" !important; outline-offset: -4px !important; border-radius: 3px !important; }";
+    sel+":focus-visible .tab-content { outline: 2px solid #ffffff !important; outline-offset: -3px !important; box-shadow: inset 0 0 0 4px #111111 !important; border-radius: 3px !important; }";
   })].join("\n");
  };
  const rules=mode==="both"?block(family.light)+"\n@media (prefers-color-scheme: dark) {\n"+block(family.dark)+"\n}":block(family[mode]);

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Surface topology laboratory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#28312f;font:15px/1.5 system-ui,sans-serif}main{max-width:1240px;margin:auto;padding:24px clamp(14px,4vw,50px)}h1{font-size:clamp(26px,4vw,42px);line-height:1.1;letter-spacing:-.035em;margin:0 0 8px}h2{font-size:20px;margin:0 0 8px}p{margin:0 0 12px}header{padding-bottom:18px;border-bottom:1px solid #aab4aa;margin-bottom:24px}.work{display:grid;grid-template-columns:230px minmax(0,1fr);gap:30px}.controls{min-width:0}label{font-size:13px;font-weight:650;display:block}select,input,button{font:inherit;max-width:100%;color:inherit}select,button{border:1px solid #909a90;background:#fffdf7;border-radius:4px;padding:8px 10px}select{width:100%}button{cursor:pointer}button:hover{background:#e4e8df}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #246559;outline-offset:3px}.field{margin-bottom:13px}small,.muted{color:#4d5b52;font-size:12px}input[type=range]{width:100%}.spec{border:1px solid #98a39a;border-radius:5px;overflow:hidden;background:#fff}.zone svg{width:100%;height:auto;display:block}.page{padding:clamp(14px,4vw,28px);min-height:100px;border-top:1px solid #c8cfc5}.page strong{font-size:20px}.page p{color:#4d5b52;margin:6px 0 0}.world{margin-bottom:24px}.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:7px}.head h2{margin:0}.actions,.state-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}.state-row button[aria-pressed=true]{background:#283e39;color:white;border-color:#283e39}.metrics{border-top:1px solid #aab4aa;padding-top:14px}.metrics p{font-variant-numeric:tabular-nums}.error{color:#9b211e;font-weight:600}[hidden]{display:none!important}@media(max-width:770px){.work{grid-template-columns:1fr;gap:14px}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.controls h2,.controls .note{grid-column:1/-1}}
+</style><main><header><h1>Surface topology laboratory</h1><p>One tab zone. Two continuous host surfaces. Independent attachment rules for active and inactive tabs.</p><small>Research specimen · not a Firefox theme installer · no runtime dependencies</small></header>
+<div class="work"><aside class="controls"><h2>Construction</h2>
+<div class="field"><label for="preset">Topology preset</label><select id="preset"></select></div>
+<div class="field"><label for="active">Active anchor</label><select id="active"></select></div>
+<div class="field"><label for="inactive">Inactive anchor</label><select id="inactive"></select></div>
+<div class="field"><label for="junction">Junction</label><select id="junction"></select></div>
+<div class="field"><label for="radius">Radius / flare <output id="radiusOut"></output></label><input id="radius" type="range" min="0" max="18" value="8"></div>
+<div class="field"><label for="gap">Tab spacing <output id="gapOut"></output></label><input id="gap" type="range" min="4" max="28" value="14"></div>
+<div class="field"><label for="depth">Protrusion depth <output id="depthOut"></output></label><input id="depth" type="range" min="24" max="40" value="36"></div>
+<div class="field"><label for="mode">Palette mode</label><select id="mode"><option>light</option><option>dark</option></select></div>
+<div class="field"><label for="count">Visible tabs</label><select id="count"><option>3</option><option>6</option><option>12</option></select></div>
+<div class="field"><label for="output">Rendering strategy</label><select id="output"><option value="merged">Shared surfaces</option><option value="separate">Individual backgrounds</option></select></div>
+<p class="note muted">The same geometry is reused across palettes. Radius is clamped to avoid neighboring painted profiles intersecting. The bridge is an independent plate.</p></aside>
+<section><h2>Selected tab</h2><div id="states" class="state-row" aria-label="Selected tab"></div><p id="error" class="error" hidden></p><div id="worlds"></div><section class="metrics"><h2>Construction output</h2><p id="metrics" aria-live="polite"></p><div class="actions"><button id="export">Export SVG — Index</button><button id="exportConfig">Export geometry JSON</button></div><p class="muted">Native Firefox geometry, interaction and paint performance are not established by this specimen.</p></section></section></div></main>
+<script>
+const createZoneEngine=function zoneEngine(){
+const anchors=["upper","lower","none","both"], junctions=["square","rounded","flare","step","slope"];
+const layouts={opposing:["lower","upper"],reverse:["upper","lower"],classic:["lower","none"],hanging:["upper","none"],rail:["lower","lower"],bridge:["both","upper"],floating:["none","none"]};
+const n=x=>String(Math.round(x*100)/100);
+const xy=(x,y)=>n(x)+" "+n(y);
+const L=(x,y)=>"L"+xy(x,y);
+const Q=(a,b,c,d)=>"Q"+xy(a,b)+" "+xy(c,d);
+function geometry({width=720,count=3,depth=36,gap=12,radius=8,junction="flare",activeAnchor="lower",inactiveAnchor="upper"}={}){
+ if(!Number.isFinite(width)||width<200||width>4096||!Number.isInteger(count)||count<1||count>100||!Number.isFinite(depth)||depth<24||depth>40||!Number.isFinite(gap)||gap<2||!Number.isFinite(radius)||radius<0||!anchors.includes(activeAnchor)||!anchors.includes(inactiveAnchor)||!junctions.includes(junction))throw RangeError("Unsupported zone parameters");
+ const start=8,end=width-44,slot=(end-start)/count,tw=slot-gap;
+ if(tw<24)throw RangeError("Insufficient width for tab targets: use overflow instead");
+ const r=Math.min(radius,depth/3,tw/4,(gap-1)/2);
+ const upper=22,lower=70;
+ const tabs=Array.from({length:count},(_,i)=>({x:start+i*slot+gap/2,w:tw}));
+ return {width,count,depth,gap,radius:r,junction,activeAnchor,inactiveAnchor,upper,lower,tabs};
+}
+function profile(g,t,anchor){
+ const dir=anchor==="upper"?1:-1, y=anchor==="upper"?g.upper:g.lower, d=g.depth*dir,r=g.radius,x=t.x,w=t.w,z=y+d;
+ let left=x,right=x+w,edge;
+ switch(g.junction){
+ case "square":edge=L(x,z)+L(x+w,z)+L(x+w,y);break;
+ case "rounded":edge=L(x,z-dir*r)+Q(x,z,x+r,z)+L(x+w-r,z)+Q(x+w,z,x+w,z-dir*r)+L(x+w,y);break;
+ case "flare":left=x-r;right=x+w+r;edge=Q(x,y,x,y+dir*r)+L(x,z-dir*r)+Q(x,z,x+r,z)+L(x+w-r,z)+Q(x+w,z,x+w,z-dir*r)+L(x+w,y+dir*r)+Q(x+w,y,x+w+r,y);break;
+ case "step":left=x-r;right=x+w+r;edge=L(x-r,y+dir*r)+L(x,y+dir*r)+L(x,z)+L(x+w,z)+L(x+w,y+dir*r)+L(x+w+r,y+dir*r)+L(x+w+r,y);break;
+ case "slope":edge=L(x+r,z)+L(x+w-r,z)+L(x+w,y);break;
+ }
+ return {left,right,y,edge,closed:"M"+xy(left,y)+edge+"Z"};
+}
+function free(g,t,anchor){const y=anchor==="both"?g.upper:(g.upper+g.lower-g.depth)/2;const h=anchor==="both"?g.lower-g.upper:g.depth;return "M"+xy(t.x,y)+L(t.x+t.w,y)+L(t.x+t.w,y+h)+L(t.x,y+h)+"Z"}
+function contour(g,profiles,anchor){const y=anchor==="upper"?g.upper:g.lower;const far=anchor==="upper"?0:116;let edge="M"+xy(0,y);for(const p of profiles)edge+=L(p.left,y)+p.edge;edge+=L(g.width,y);return {edge,fill:edge+L(g.width,far)+L(0,far)+"Z"}}
+function compile(config){
+ const g=geometry(config);
+ const pre=g.tabs.map(t=>({upper:profile(g,t,"upper"),lower:profile(g,t,"lower"),none:free(g,t,"none"),both:free(g,t,"both")}));
+ const cache=new Map();
+ function frame(selected){
+  if(!Number.isInteger(selected)||selected<0||selected>=g.count)throw RangeError("Invalid selected tab");
+  if(cache.has(selected))return cache.get(selected);
+  const upper=[],lower=[],loose=[];
+  const states=g.tabs.map((t,i)=>{const anchor=i===selected?g.activeAnchor:g.inactiveAnchor;const p=pre[i][anchor];if(anchor==="upper")upper.push(p);else if(anchor==="lower")lower.push(p);else loose.push({d:p,active:i===selected});return anchor});
+  const result={g,selected,states,upper:contour(g,upper,"upper"),lower:contour(g,lower,"lower"),loose,parts:{upper,lower}};
+  // Bounded by 16 states and visible tab count; never includes palette or user-provided text.
+  if(cache.size>=16)cache.delete(cache.keys().next().value);
+  cache.set(selected,result);return result;
+ }
+ return {g,frame,cache};
+}
+function uncached(config,selected){const g=geometry(config);const upper=[],lower=[],loose=[];const states=g.tabs.map((t,i)=>{const anchor=i===selected?g.activeAnchor:g.inactiveAnchor;if(anchor==="upper")upper.push(profile(g,t,"upper"));else if(anchor==="lower")lower.push(profile(g,t,"lower"));else loose.push({d:free(g,t,anchor),active:i===selected});return anchor});return {g,selected,states,upper:contour(g,upper,"upper"),lower:contour(g,lower,"lower"),loose,parts:{upper,lower}}}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]))}
+function luminance(hex){const v=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+function contrast(a,b){const l=luminance(a),r=luminance(b);return (Math.max(l,r)+.05)/(Math.min(l,r)+.05)}
+function marker(p,anchor){const fill=anchor==="upper"?p.upper:anchor==="lower"?p.lower:p.selected;return contrast(p.mark,fill)>=3?p.mark:contrast("#111111",fill)>=3?"#111111":"#ffffff"}
+function render(frame,p,{batched=true,labels=true}={}){
+ const {g,states,selected,upper,lower,loose,parts}=frame;
+ const path=(d,fill,extra="")=>'<path d="'+d+'" fill="'+fill+'"'+extra+'/>';
+ const trace=(d)=>path(d,"none",' stroke="'+p.seam+'" stroke-width="1.2" stroke-linejoin="round"');
+ const upperFill=batched?path(upper.fill,p.upper):'<rect width="'+g.width+'" height="'+g.upper+'" fill="'+p.upper+'"/>'+parts.upper.map(q=>path(q.closed,p.upper)).join("");
+ const lowerFill=batched?path(lower.fill,p.lower):'<rect y="'+g.lower+'" width="'+g.width+'" height="'+(116-g.lower)+'" fill="'+p.lower+'"/>'+parts.lower.map(q=>path(q.closed,p.lower)).join("");
+ const shapeMarkup=upperFill+lowerFill+trace(upper.edge)+trace(lower.edge)+loose.map(x=>path(x.d,x.active?p.selected:p.loose)).join("");
+ const markY=states[selected]==="upper"?g.upper+g.depth-4:states[selected]==="lower"?g.lower-g.depth+4:g.upper+7;
+ const t=g.tabs[selected];
+ const indicator=path("M"+xy(t.x+6,markY)+L(t.x+t.w-6,markY),"none",' stroke="'+marker(p,states[selected])+'" stroke-width="2.5" stroke-linecap="round"');
+ const labelMarkup=labels?g.tabs.map((v,i)=>{const anchor=states[i];const fill=anchor==="upper"?p.upperText:anchor==="lower"?p.lowerText:i===selected?p.selectedText:p.looseText;const yy=anchor==="upper"?g.upper+g.depth/2:anchor==="lower"?g.lower-g.depth/2:(g.upper+g.lower)/2;const label=["Research","References","Notes","Archive","Sources","Drafts"][i%6];return '<text x="'+n(v.x+v.w/2)+'" y="'+n(yy+4)+'" fill="'+fill+'" text-anchor="middle" font-size="'+(g.count>8?9:12)+'" font-weight="'+(i===selected?650:400)+'">'+esc(v.w<65?label.slice(0,1):label)+'</text>'}).join(""):"";
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+g.width+' 116" width="'+g.width+'" height="116" font-family="system-ui,sans-serif"><rect width="'+g.width+'" height="116" fill="'+p.zone+'"/>'+shapeMarkup+indicator+labelMarkup+'<path d="M'+n(g.width-22)+' 39v14m-7-7h14" stroke="'+p.zoneText+'" stroke-width="1.5" fill="none"/><rect x="96" y="79" width="'+(g.width-145)+'" height="28" rx="5" fill="'+p.field+'"/><text x="108" y="97" font-size="12" fill="'+p.fieldText+'">example.com/research</text><path d="M23 85l-8 8 8 8m-8-8h20m14 0h19m-7-8 8 8-8 8" fill="none" stroke="'+p.lowerText+'" stroke-width="1.7"/><path d="M'+n(g.width-30)+' 85h15m-15 8h15m-15 8h15" fill="none" stroke="'+p.lowerText+'" stroke-width="1.5"/></svg>';
+}
+return {geometry,profile,compile,uncached,render,layouts,anchors,junctions,contrast,marker};
+};
+const palettes={
+  "Index": {
+    "light": {
+      "upper": "#30231e",
+      "lower": "#f4ead5",
+      "zone": "#c1ac91",
+      "selected": "#fff8e9",
+      "loose": "#e3d6bb",
+      "upperText": "#fff8e9",
+      "lowerText": "#30231e",
+      "selectedText": "#30231e",
+      "looseText": "#30231e",
+      "zoneText": "#30231e",
+      "field": "#fffdf5",
+      "fieldText": "#30231e",
+      "seam": "#8c304a",
+      "mark": "#8c304a"
+    },
+    "dark": {
+      "upper": "#2b2120",
+      "lower": "#594339",
+      "zone": "#8a6759",
+      "selected": "#594339",
+      "loose": "#44332d",
+      "upperText": "#f8e6c9",
+      "lowerText": "#f8e6c9",
+      "selectedText": "#f8e6c9",
+      "looseText": "#f8e6c9",
+      "zoneText": "#ffffff",
+      "field": "#211b19",
+      "fieldText": "#f8e6c9",
+      "seam": "#ffb5c5",
+      "mark": "#ffb5c5"
+    }
+  },
+  "Switchboard": {
+    "light": {
+      "upper": "#273943",
+      "lower": "#e1e6e6",
+      "zone": "#a6b8bc",
+      "selected": "#eef1ed",
+      "loose": "#c7cfd0",
+      "upperText": "#f9fbfa",
+      "lowerText": "#202d34",
+      "selectedText": "#202d34",
+      "looseText": "#202d34",
+      "zoneText": "#202d34",
+      "field": "#f9fbfa",
+      "fieldText": "#202d34",
+      "seam": "#8a4400",
+      "mark": "#8a4400"
+    },
+    "dark": {
+      "upper": "#11181c",
+      "lower": "#3d5059",
+      "zone": "#72838b",
+      "selected": "#3d5059",
+      "loose": "#26343a",
+      "upperText": "#eaf3f4",
+      "lowerText": "#eaf3f4",
+      "selectedText": "#eaf3f4",
+      "looseText": "#eaf3f4",
+      "zoneText": "#11181c",
+      "field": "#121b20",
+      "fieldText": "#eaf3f4",
+      "seam": "#ffc46a",
+      "mark": "#ffc46a"
+    }
+  },
+  "Register": {
+    "light": {
+      "upper": "#1f315a",
+      "lower": "#f6e9cf",
+      "zone": "#bdc7d3",
+      "selected": "#a43b2b",
+      "loose": "#1f315a",
+      "upperText": "#fff8e9",
+      "lowerText": "#202c42",
+      "selectedText": "#ffffff",
+      "looseText": "#ffffff",
+      "zoneText": "#1f315a",
+      "field": "#fff8e9",
+      "fieldText": "#202c42",
+      "seam": "#a43b2b",
+      "mark": "#a43b2b"
+    },
+    "dark": {
+      "upper": "#111d36",
+      "lower": "#26314b",
+      "zone": "#7c8da4",
+      "selected": "#ae422d",
+      "loose": "#26314b",
+      "upperText": "#f8eedb",
+      "lowerText": "#f8eedb",
+      "selectedText": "#ffffff",
+      "looseText": "#f8eedb",
+      "zoneText": "#111d36",
+      "field": "#10192c",
+      "fieldText": "#f8eedb",
+      "seam": "#fff0bd",
+      "mark": "#fff0bd"
+    }
+  }
+};
+
+const E=createZoneEngine(),$=id=>document.getElementById(id);
+const titles={opposing:"Opposing planes",reverse:"Reverse opposing",classic:"Lower attached",hanging:"Upper attached",rail:"Continuous lower rail",bridge:"Bridge",floating:"Floating"};
+const labels=["Research","References","Notes","Archive","Sources","Drafts"];
+const add=(el,value,label=value)=>{const o=document.createElement("option");o.value=value;o.textContent=label;el.append(o)};
+for(const [key,label] of Object.entries(titles))add($("preset"),key,label);add($("preset"),"custom","Custom");
+for(const id of ["active","inactive"])for(const a of E.anchors)add($(id),a);
+for(const j of E.junctions)add($("junction"),j);
+$("active").value="lower";$("inactive").value="upper";$("junction").value="flare";
+let selected=1,engine,geometryKey="",lastFrame,lastSvg;
+for(const name of Object.keys(palettes)){const el=document.createElement("article");el.className="world";el.dataset.world=name;el.innerHTML='<div class="head"><h2>'+name+'</h2><small>'+({Index:"Paper and print",Switchboard:"Modular instrument",Register:"Graphic color planes"}[name])+'</small></div><div class="spec"><div class="zone" aria-hidden="true"></div><div class="page"><strong class="pageTitle"></strong><p>Fixed content fixture. The browser surfaces change independently of the page.</p></div></div>';$("worlds").append(el)}
+function config(){return {width:720,count:Number($("count").value),activeAnchor:$("active").value,inactiveAnchor:$("inactive").value,junction:$("junction").value,radius:Number($("radius").value),gap:Number($("gap").value),depth:Number($("depth").value)}}
+function draw(){try{
+ const c=config(),k=JSON.stringify(c);if(k!==geometryKey){engine=E.compile(c);geometryKey=k}
+ selected=Math.min(selected,c.count-1);lastFrame=engine.frame(selected);
+ if($("states").children.length!==c.count){$("states").replaceChildren();for(let i=0;i<c.count;i++){const b=document.createElement("button");b.textContent=labels[i%6]+(i>=6?" "+(i+1):"");b.onclick=()=>{selected=i;draw()};$("states").append(b)}}
+ Array.from($("states").children).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===selected)));
+ for(const el of $("worlds").children){const name=el.dataset.world,p=palettes[name][$("mode").value];const svg=E.render(lastFrame,p,{batched:$("output").value==="merged"});el.querySelector(".zone").innerHTML=svg;el.querySelector(".pageTitle").textContent=labels[selected%6];if(name==="Index")lastSvg=svg}
+ const p=palettes.Index[$("mode").value],a=E.render(lastFrame,p,{batched:false}),b=E.render(lastFrame,p);
+ const nodes=s=>(s.match(/<(?:path|rect|text)\b/g)||[]).length;
+ $("metrics").textContent="Separate: "+nodes(a)+" elements, "+new TextEncoder().encode(a).length+" bytes · Shared: "+nodes(b)+" elements, "+new TextEncoder().encode(b).length+" bytes · Cached states: "+engine.cache.size;
+ $("radiusOut").value=$("radius").value+" → "+lastFrame.g.radius.toFixed(1)+" effective";$("gapOut").value=$("gap").value;$("depthOut").value=$("depth").value;
+ $("error").hidden=true;$("export").disabled=false;$("exportConfig").disabled=false;
+ }catch(e){$("error").hidden=false;$("error").textContent=e.message;$("export").disabled=true;$("exportConfig").disabled=true;}}
+ $("preset").addEventListener("input",()=>{const p=E.layouts[$("preset").value];if(p){$("active").value=p[0];$("inactive").value=p[1]}draw()});
+ for(const id of ["active","inactive"])$(id).addEventListener("input",()=>{$("preset").value="custom";draw()});
+ for(const id of ["junction","radius","gap","depth","mode","count","output"])$(id).addEventListener("input",draw);
+ function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+ $("export").onclick=()=>download("zone.svg",lastSvg,"image/svg+xml");$("exportConfig").onclick=()=>download("zone-geometry.json",JSON.stringify({schemaVersion:1,...config(),selected},null,2),"application/json");draw();
+</script></html>

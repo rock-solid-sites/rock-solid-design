@@ -40,7 +40,7 @@ if(arguments[1])s.loadAndRegisterSheet(uri,s.USER_SHEET);else if(s.sheetRegister
 """
             measure=r"""
 const box=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};
-const inspect=t=>{const b=t.querySelector('.tab-background'),c=t.querySelector('.tab-content'),s=getComputedStyle(b),cs=getComputedStyle(c),r=t.querySelector('.tab-close-button');return {selected:t.hasAttribute('visuallyselected'),pinned:t.pinned,grouped:!!t.closest('tab-group'),target:box(t),content:box(c),background:box(b),margin:s.marginBlock,radius:[s.borderTopLeftRadius,s.borderBottomLeftRadius],fill:s.backgroundColor,clip:s.clipPath,shadow:s.boxShadow,ink:cs.color,close:box(r),focusVisible:t.matches(':focus-visible'),hover:t.matches(':hover'),focusOutline:cs.outlineStyle,focusWidth:cs.outlineWidth,focusColor:cs.outlineColor}};
+const inspect=t=>{const b=t.querySelector('.tab-background'),c=t.querySelector('.tab-content'),s=getComputedStyle(b),cs=getComputedStyle(c),r=t.querySelector('.tab-close-button');return {selected:t.hasAttribute('visuallyselected'),pinned:t.pinned,grouped:!!t.closest('tab-group'),target:box(t),content:box(c),background:box(b),margin:s.marginBlock,radius:[s.borderTopLeftRadius,s.borderBottomLeftRadius],fill:s.backgroundColor,clip:s.clipPath,shadow:s.boxShadow,ink:cs.color,close:box(r),focusVisible:t.matches(':focus-visible'),hover:t.matches(':hover'),focusOutline:cs.outlineStyle,focusWidth:cs.outlineWidth,focusColor:cs.outlineColor,focusShadow:cs.boxShadow}};
 const toolbar=document.getElementById('TabsToolbar'),nav=document.getElementById('nav-bar'),tabs=document.getElementById('tabbrowser-tabs');
 return {zone:box(toolbar),nav:box(nav),navFill:getComputedStyle(nav).backgroundColor,orient:tabs.getAttribute('orient'),overflow:document.getElementById('tabbrowser-arrowscrollbox').hasAttribute('overflowing'),tabs:[...gBrowser.tabs].map(inspect)};
 """
@@ -75,9 +75,9 @@ const c=document.createElementNS('http://www.w3.org/1999/xhtml','canvas');c.widt
                     a=js(measure);flags=check(b,a,item)
                     hover_tab(0);time.sleep(.04);h=js(measure)
                     leave_tab();js(focus,[1]);f=js(measure)
-                    extra={"hoverMatched":h["tabs"][0]["hover"],"hoverChanged":h["tabs"][0]["fill"]!=a["tabs"][0]["fill"],"focusMatched":f["tabs"][1]["focusVisible"],"focusOutline":f["tabs"][1]["focusOutline"]=="solid" and f["tabs"][1]["focusWidth"]=="2px"}
+                    extra={"hoverMatched":h["tabs"][0]["hover"],"hoverChanged":h["tabs"][0]["fill"]!=a["tabs"][0]["fill"],"focusMatched":f["tabs"][1]["focusVisible"],"focusOutline":f["tabs"][1]["focusOutline"]=="solid" and f["tabs"][1]["focusWidth"]=="2px" and f["tabs"][1]["focusColor"]=="rgb(255, 255, 255)" and "rgb(17, 17, 17)" in f["tabs"][1]["focusShadow"]}
                     result["cases"].append({k:item[k] for k in ["world","topology","mode","junction"]}|{"checks":flags,"states":extra,"clips":[t["clip"] for t in a["tabs"]]})
-                    if item["topology"]=="opposing" and item["junction"]!="rounded":
+                    if os.environ.get("ZONE_CAPTURE","1")=="1" and item["topology"]=="opposing" and item["junction"]!="rounded":
                         # Move focus away from tab for visual specimen; capture actual native window.
                         js("gURLBar.focus();");leave_tab();time.sleep(.05)
                         result["captures"][item["world"]+"-"+item["mode"]]=js(capture)

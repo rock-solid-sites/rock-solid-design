@@ -77,10 +77,9 @@ for(const [width,count] of [[720,3],[1440,12],[3840,48]]){
  for(let round=-1;round<rounds;round++)for(const kind of (round%2===0?[0,1]:[1,0])){
  mount.replaceChildren();const r=createRetainedZone(E,mount);
  const write=i=>{const f=frames[workload==='selection'?i%2:0],p=ps[workload==='palette'?i%2:0];if(kind===0)mount.innerHTML=E.render(f,p);else r.update(f,p);if(flush){const node=mount.querySelector('text');node.getBBox();getComputedStyle(node).fill}};
- write(1);const observer=new MutationObserver(()=>{});observer.observe(mount,{subtree:true,childList:true,attributes:true});const start=performance.now();for(let i=0;i<iterations;i++)write(i);const elapsed=performance.now()-start;
- const records=observer.takeRecords();observer.disconnect();
+ write(1);const start=performance.now();for(let i=0;i<iterations;i++)write(i);const elapsed=performance.now()-start;
  if(round>=0)times[kind].push(elapsed);
- if(round===0)mutations[kind]={attributes:records.filter(v=>v.type==='attributes').length,added:records.reduce((n,v)=>n+v.addedNodes.length,0),removed:records.reduce((n,v)=>n+v.removedNodes.length,0)};
+ if(round===0){const observer=new MutationObserver(()=>{});observer.observe(mount,{subtree:true,childList:true,attributes:true});for(let i=0;i<iterations;i++)write(i);const records=observer.takeRecords();observer.disconnect();mutations[kind]={attributes:records.filter(v=>v.type==='attributes').length,added:records.reduce((n,v)=>n+v.addedNodes.length,0),removed:records.reduce((n,v)=>n+v.removedNodes.length,0)};}
  }
  const a=median(times[0]),b=median(times[1]);results.push({count,workload,flush,iterations,rounds,replaceMs:a,retainedMs:b,speedup:b?a/b:null,replaceMutations:mutations[0],retainedMutations:mutations[1]});
  }}

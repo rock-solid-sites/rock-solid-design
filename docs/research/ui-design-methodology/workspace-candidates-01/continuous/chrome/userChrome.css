@@ -29,6 +29,7 @@
   --arrowpanel-border-color: var(--ws-line) !important;
   --arrowpanel-border-radius: 8px !important;
   --panel-separator-color: var(--ws-line) !important;
+  --panel-item-hover-bgcolor: var(--ws-hover) !important;
   --lwt-sidebar-background-color: var(--ws-surface) !important;
   --lwt-sidebar-text-color: var(--ws-ink) !important;
   --lwt-sidebar-border-color: var(--ws-line) !important;
@@ -63,8 +64,10 @@
   background: var(--ws-frame) !important;
   color: var(--ws-ink) !important;
 }
-:root:not([privatebrowsingmode]) #urlbar-background {
-  border-radius: 8px !important;
+/* Nova's field is a different node; retain its native security/automation treatment. */
+:root:not([privatebrowsingmode]) {
+  --toolbarbutton-border-radius: 6px !important;
+  --toolbar-field-border-radius: 8px !important;
 }
 :root:not([privatebrowsingmode]) .toolbarbutton-1 > :is(.toolbarbutton-icon,.toolbarbutton-badge-stack) {
   border-radius: 6px !important;
@@ -76,8 +79,18 @@
 :root:not([privatebrowsingmode]) #sidebar-splitter {
   border-color: var(--ws-line) !important;
 }
+/* Accent the page-to-chrome boundary without applying the old geometry palette. */
+:root:not([privatebrowsingmode]) #appMenu-popup panelview {
+  color: var(--ws-ink) !important;
+  background-color: var(--ws-surface) !important;
+}
 /* Keep the selection geometry on the painted background, never the input target. */
 @media not -moz-pref("sidebar.verticalTabs") {
+/* Reduce painted margins, not icon sizes or navigation control padding. */
+:root:not([privatebrowsingmode]) #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([multiselected]):not([movingtab]):not(tab-group .tabbrowser-tab):not(tab-split-view-wrapper .tabbrowser-tab) .tab-background {
+  margin-block: 3px !important;
+  border-radius: 8px !important;
+}
 :root:not([privatebrowsingmode]) #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([multiselected]):not([movingtab]):not(tab-group .tabbrowser-tab):not(tab-split-view-wrapper .tabbrowser-tab) .tab-content {
   color: var(--ws-ink) !important;
 }

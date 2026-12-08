@@ -30,13 +30,13 @@ function free(g,t,anchor){const y=anchor==="both"?g.upper:(g.upper+g.lower-g.dep
 function contour(g,profiles,anchor){const y=anchor==="upper"?g.upper:g.lower;const far=anchor==="upper"?0:116;let edge="M"+xy(0,y);for(const p of profiles)edge+=L(p.left,y)+p.edge;edge+=L(g.width,y);return {edge,fill:edge+L(g.width,far)+L(0,far)+"Z"}}
 function compile(config){
  const g=geometry(config);
- const pre=g.tabs.map(t=>({upper:profile(g,t,"upper"),lower:profile(g,t,"lower"),none:free(g,t,"none"),both:free(g,t,"both")}));
+ const pre=g.tabs.map(()=>Object.create(null));
  const cache=new Map();
  function frame(selected){
   if(!Number.isInteger(selected)||selected<0||selected>=g.count)throw RangeError("Invalid selected tab");
   if(cache.has(selected))return cache.get(selected);
   const upper=[],lower=[],loose=[];
-  const states=g.tabs.map((t,i)=>{const anchor=i===selected?g.activeAnchor:g.inactiveAnchor;const p=pre[i][anchor];if(anchor==="upper")upper.push(p);else if(anchor==="lower")lower.push(p);else loose.push({d:p,active:i===selected});return anchor});
+  const states=g.tabs.map((t,i)=>{const anchor=i===selected?g.activeAnchor:g.inactiveAnchor;const p=pre[i][anchor]??(pre[i][anchor]=(anchor==="upper"||anchor==="lower")?profile(g,t,anchor):free(g,t,anchor));if(anchor==="upper")upper.push(p);else if(anchor==="lower")lower.push(p);else loose.push({d:p,active:i===selected});return anchor});
   const result={g,selected,states,upper:contour(g,upper,"upper"),lower:contour(g,lower,"lower"),loose,parts:{upper,lower}};
   // Bounded by 16 states and visible tab count; never includes palette or user-provided text.
   if(cache.size>=16)cache.delete(cache.keys().next().value);

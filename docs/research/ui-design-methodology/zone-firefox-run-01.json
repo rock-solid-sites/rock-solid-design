@@ -1,0 +1,37 @@
+{
+  "fixture": {
+    "500": {
+      "cases": 210,
+      "failures": [],
+      "paletteCacheReused": true,
+      "selectionWorks": true,
+      "separateWorks": true,
+      "viewport": [
+        500,
+        754
+      ]
+    },
+    "1280": {
+      "cases": 210,
+      "failures": [],
+      "paletteCacheReused": true,
+      "selectionWorks": true,
+      "separateWorks": true,
+      "viewport": [
+        1280,
+        814
+      ]
+    }
+  },
+  "errors": [],
+  "version": "161.0",
+  "raster": {
+    "maxDifferingFraction": 0,
+    "maxMeanAbsoluteChannelDifference": 0.0005667305236270754,
+    "note": "Pixel delta after actual SVG image decoding in Firefox; threshold >2 channel values. Antialiasing can differ. Not a paint timing benchmark.",
+    "samples": 35,
+    "worst": null
+  },
+  "exitCode": 0,
+  "revision": "2a1a03021966f181cd9e7ed4e45d2e44a0c21130"
+}

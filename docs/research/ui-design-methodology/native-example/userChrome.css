@@ -1,0 +1,19 @@
+/* Experimental Firefox 162 Nova, horizontal ordinary tabs only. Unsupported userChrome customization. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+@media not -moz-pref("sidebar.verticalTabs") {
+#TabsToolbar { background-color: #c1ac91 !important; background-image: linear-gradient(to bottom, #30231e 0px, #30231e 12px, #c1ac91 12px, #c1ac91 100%) !important; }
+#navigator-toolbox:has(#tabbrowser-tabs[orient="horizontal"]) > #nav-bar { background-color: #f4ead5 !important; background-image: none !important; color: #30231e !important; }
+#TabsToolbar #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([multiselected]):not([movingtab]):not(tab-group .tabbrowser-tab):not(tab-split-view-wrapper .tabbrowser-tab)[visuallyselected] .tab-background { margin-block: 12px 0px !important; border-radius: 6px 6px 0 0 !important; background-color: #f4ead5 !important; background-image: none !important; }
+#TabsToolbar #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([multiselected]):not([movingtab]):not(tab-group .tabbrowser-tab):not(tab-split-view-wrapper .tabbrowser-tab)[visuallyselected] .tab-content { color: #30231e !important; }
+#TabsToolbar #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([multiselected]):not([movingtab]):not(tab-group .tabbrowser-tab):not(tab-split-view-wrapper .tabbrowser-tab):not([visuallyselected]) .tab-background { margin-block: 0px 12px !important; border-radius: 0 0 6px 6px !important; background-color: #30231e !important; background-image: none !important; }
+#TabsToolbar #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([multiselected]):not([movingtab]):not(tab-group .tabbrowser-tab):not(tab-split-view-wrapper .tabbrowser-tab):not([visuallyselected]) .tab-content { color: #fff8e9 !important; }
+@media (prefers-color-scheme: dark) {
+#TabsToolbar { background-color: #8a6759 !important; background-image: linear-gradient(to bottom, #2b2120 0px, #2b2120 12px, #8a6759 12px, #8a6759 100%) !important; }
+#navigator-toolbox:has(#tabbrowser-tabs[orient="horizontal"]) > #nav-bar { background-color: #594339 !important; background-image: none !important; color: #f8e6c9 !important; }
+#TabsToolbar #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([multiselected]):not([movingtab]):not(tab-group .tabbrowser-tab):not(tab-split-view-wrapper .tabbrowser-tab)[visuallyselected] .tab-background { margin-block: 12px 0px !important; border-radius: 6px 6px 0 0 !important; background-color: #594339 !important; background-image: none !important; }
+#TabsToolbar #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([multiselected]):not([movingtab]):not(tab-group .tabbrowser-tab):not(tab-split-view-wrapper .tabbrowser-tab)[visuallyselected] .tab-content { color: #f8e6c9 !important; }
+#TabsToolbar #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([multiselected]):not([movingtab]):not(tab-group .tabbrowser-tab):not(tab-split-view-wrapper .tabbrowser-tab):not([visuallyselected]) .tab-background { margin-block: 0px 12px !important; border-radius: 0 0 6px 6px !important; background-color: #2b2120 !important; background-image: none !important; }
+#TabsToolbar #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([multiselected]):not([movingtab]):not(tab-group .tabbrowser-tab):not(tab-split-view-wrapper .tabbrowser-tab):not([visuallyselected]) .tab-content { color: #f8e6c9 !important; }
+}
+}
+}

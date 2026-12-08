@@ -1,0 +1,366 @@
+{
+  "cases": [
+    {
+      "world": "Index",
+      "topology": "opposing",
+      "mode": "light",
+      "junction": "flare",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Index",
+      "topology": "opposing",
+      "mode": "light",
+      "junction": "rounded",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Index",
+      "topology": "opposing",
+      "mode": "dark",
+      "junction": "flare",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Index",
+      "topology": "opposing",
+      "mode": "dark",
+      "junction": "rounded",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Index",
+      "topology": "reverse",
+      "mode": "light",
+      "junction": "flare",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Index",
+      "topology": "reverse",
+      "mode": "light",
+      "junction": "rounded",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Index",
+      "topology": "reverse",
+      "mode": "dark",
+      "junction": "flare",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Index",
+      "topology": "reverse",
+      "mode": "dark",
+      "junction": "rounded",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Switchboard",
+      "topology": "opposing",
+      "mode": "light",
+      "junction": "step",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Switchboard",
+      "topology": "opposing",
+      "mode": "light",
+      "junction": "rounded",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Switchboard",
+      "topology": "opposing",
+      "mode": "dark",
+      "junction": "step",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Switchboard",
+      "topology": "opposing",
+      "mode": "dark",
+      "junction": "rounded",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Switchboard",
+      "topology": "reverse",
+      "mode": "light",
+      "junction": "step",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Switchboard",
+      "topology": "reverse",
+      "mode": "light",
+      "junction": "rounded",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Switchboard",
+      "topology": "reverse",
+      "mode": "dark",
+      "junction": "step",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Switchboard",
+      "topology": "reverse",
+      "mode": "dark",
+      "junction": "rounded",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Register",
+      "topology": "opposing",
+      "mode": "light",
+      "junction": "slope",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Register",
+      "topology": "opposing",
+      "mode": "light",
+      "junction": "rounded",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Register",
+      "topology": "opposing",
+      "mode": "dark",
+      "junction": "slope",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Register",
+      "topology": "opposing",
+      "mode": "dark",
+      "junction": "rounded",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Register",
+      "topology": "reverse",
+      "mode": "light",
+      "junction": "slope",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Register",
+      "topology": "reverse",
+      "mode": "light",
+      "junction": "rounded",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Register",
+      "topology": "reverse",
+      "mode": "dark",
+      "junction": "slope",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "world": "Register",
+      "topology": "reverse",
+      "mode": "dark",
+      "junction": "rounded",
+      "states": {
+        "hoverMatched": true,
+        "hoverChanged": true,
+        "focusMatched": true,
+        "focusOutline": true
+      },
+      "passed": 21,
+      "total": 21
+    }
+  ],
+  "stress": {
+    "crowdedPinned": {
+      "count": 27,
+      "overflow": true,
+      "checks": 189,
+      "failed": []
+    },
+    "groupFallback": {
+      "grouped": 2,
+      "unchanged": true
+    },
+    "verticalFallback": {
+      "orient": "vertical",
+      "unchanged": true
+    }
+  },
+  "errors": [],
+  "version": "162.0",
+  "negativeFailures": 7,
+  "failedChecks": [],
+  "stateFailures": [],
+  "exitCode": 0,
+  "revision": "078dd0c8ffc8c5306cfa98b4778325f0359d4808",
+  "captureRevision": "d3b3d9525ce8abb7b1c6049b9a7ac05cb4313f0d",
+  "captureArchive": "native-captures-v2/",
+  "captureNote": "Six screenshots generated before the two-tone focus correction, with focus moved to the address bar. Resting tab styles unchanged."
+}

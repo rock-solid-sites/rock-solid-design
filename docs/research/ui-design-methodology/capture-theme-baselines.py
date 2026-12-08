@@ -49,7 +49,7 @@ def run(firefox,driver,themes,out,names):
                 try:req(port,"GET","/status");break
                 except Exception:time.sleep(.1)
             prefs={"toolkit.legacyUserProfileCustomizations.stylesheets":True,"browser.startup.page":0,"browser.tabs.warnOnClose":False,"browser.toolbars.bookmarks.visibility":"always","browser.newtabpage.enabled":False,"ui.systemUsesDarkTheme":0,"browser.uidensity":0,"browser.compactmode.show":True,"sidebar.verticalTabs":False,**CONFIG[name]}
-            ses=req(port,"POST","/session",{"capabilities":{"alwaysMatch":{"browserName":"firefox","moz:firefoxOptions":{"binary":firefox,"args":["-headless"],"profile":base64.b64encode(buf.getvalue()).decode(),"prefs":prefs}}}}})
+            ses=req(port,"POST","/session",{"capabilities":{"alwaysMatch":{"browserName":"firefox","moz:firefoxOptions":{"binary":firefox,"args":["-headless"],"profile":base64.b64encode(buf.getvalue()).decode(),"prefs":prefs}}}})
             sid=ses["sessionId"];report["version"]=ses["capabilities"].get("browserVersion")
             def call(m,p,b=None):return req(port,m,"/session/"+sid+p,b)
             def js(code,args=[]):return call("POST","/execute/sync",{"script":code,"args":args})
